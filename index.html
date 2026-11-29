@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OpsKPI by Wingz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="OpsKPI by Wingz: an airline fuel efficiency programme. Less fuel, less CO2 and flight-by-flight evidence for IOSA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,800;6..12,900&display=swap">
+<style>
+/* Layout: Wingz cyan hero field with a triple-stripe flight profile, then white and cool-grey bands; one profile drawing reused as the gate-to-gate navigator. */
+:root{
+  --cyan:#00AEEF;          /* Wingz Cyan, C100 M0 Y0 K0 */
+  --grey:#8A8A8D;          /* Wingz Cinza, Pantone Cool Gray 8C */
+  --black:#231F20;         /* Wingz black (logo mono version) */
+  --white:#FFFFFF;
+  --bg:#FFFFFF;
+  --bg-alt:#F2F4F6;
+  --panel:#FFFFFF;
+  --ink:#231F20;
+  --ink-2:#55565A;
+  --line:#DADDE1;
+  --hero-bg:#00AEEF;
+  --hero-ink:#FFFFFF;
+  --hero-soft:rgba(255,255,255,.78);
+  --logo-a:#00AEEF; --logo-b:#8A8A8D;
+  --chip:#E6F7FD;
+  --shadow:0 1px 2px rgba(35,31,32,.06),0 8px 24px rgba(35,31,32,.06);
+  --sans:"Avenir Next","Avenir","Nunito Sans",Arial,Helvetica,sans-serif;
+  --r:4px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111315;--bg-alt:#181B1E;--panel:#1C1F23;--ink:#F1F2F3;--ink-2:#B3B5B9;--line:#2C3136;
+  --hero-bg:#000000;--hero-ink:#FFFFFF;--hero-soft:rgba(255,255,255,.76);--logo-a:#FFFFFF;--logo-b:#FFFFFF;--chip:#0D2C38;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111315;--bg-alt:#181B1E;--panel:#1C1F23;--ink:#F1F2F3;--ink-2:#B3B5B9;--line:#2C3136;
+  --hero-bg:#000000;--hero-ink:#FFFFFF;--hero-soft:rgba(255,255,255,.76);--logo-a:#FFFFFF;--logo-b:#FFFFFF;--chip:#0D2C38;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex-shrink:0}
+.brand .logo{height:40px;width:auto;display:block}
+.brand .sep{width:1px;height:26px;background:var(--line)}
+.opskpi{font-weight:900;font-size:20px;letter-spacing:-.01em;line-height:1}
+.opskpi b{color:var(--cyan);font-weight:900}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{text-decoration:none;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.nav a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex-shrink:0}
+.lang button{all:unset;cursor:pointer;font-size:12px;font-weight:800;letter-spacing:.12em;padding:6px 11px;color:var(--ink-2)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:800;font-size:15px;letter-spacing:.02em;padding:13px 22px;border-radius:999px;text-decoration:none;cursor:pointer;border:2px solid transparent;line-height:1.1;white-space:nowrap}
+.btn-ink{background:var(--ink);color:var(--bg)}
+.btn-ink:hover{background:var(--cyan);color:#fff}
+.btn-white{background:#fff;color:var(--black)}
+.btn-white:hover{background:var(--black);color:#fff}
+.btn-ghost{border-color:currentColor;color:inherit;background:transparent}
+.top .btn{padding:9px 16px;font-size:13px}
+@media (max-width:1080px){.nav{display:none}.lang{margin-left:auto}}
+@media (max-width:560px){.top .btn{display:none}.brand .logo{height:24px}.opskpi{font-size:17px}}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-ink);position:relative;overflow:hidden}
+.hero .wrap{padding-block:64px 40px;display:grid;gap:36px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:end}
+@media (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+.kicker{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:300;letter-spacing:.34em;text-transform:uppercase}
+.kicker svg{width:34px;height:18px;flex-shrink:0}
+.hero h1{font-size:clamp(44px,7.4vw,92px);line-height:.98;font-weight:900;letter-spacing:-.025em;margin:18px 0 0;text-wrap:balance}
+.hero .lead{font-size:clamp(18px,2vw,21px);line-height:1.5;font-weight:600;margin:0;max-width:34em}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.heritage{font-size:15px;line-height:1.55;color:var(--hero-soft);border-left:2px solid currentColor;padding-left:16px;margin:0;font-weight:600}
+.heritage strong{color:var(--hero-ink)}
+.profile-box{width:100%;overflow:hidden}
+.profile-box svg{display:block;width:100%;height:auto}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.45)}
+.stats > div{padding:18px 16px 4px 0}
+.stats .v{font-size:clamp(30px,3.6vw,44px);font-weight:900;line-height:1;letter-spacing:-.02em}
+.stats .l{font-size:14px;font-weight:600;line-height:1.35;margin-top:8px;color:var(--hero-soft)}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:last-child{grid-column:1/-1}}
+
+/* sections */
+section.band{padding-block:92px}
+section.alt{background:var(--bg-alt)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-2);margin:0 0 14px}
+.eyebrow svg{width:28px;height:15px;flex-shrink:0}
+h2{font-size:clamp(30px,4.2vw,50px);line-height:1.06;font-weight:900;letter-spacing:-.02em;margin:0;text-wrap:balance;max-width:20em}
+h3{font-size:20px;line-height:1.25;font-weight:800;margin:0;letter-spacing:-.005em}
+.intro{font-size:19px;line-height:1.6;color:var(--ink-2);max-width:40em;margin:18px 0 0}
+.sec-head{margin-bottom:44px}
+.small{font-size:14px;line-height:1.55;color:var(--ink-2)}
+.note{font-size:13.5px;line-height:1.55;color:var(--ink-2);margin-top:22px;max-width:62em}
+
+/* film */
+.film-band{padding-block:72px 40px}
+.film-box{position:relative;width:100%;aspect-ratio:16/9;max-width:100%;background:var(--ink);border-radius:var(--r);overflow:hidden}
+.film-box video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000}
+/* why */
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.why-grid > div{background:var(--bg);padding:28px 26px}
+.why-grid .v{font-size:46px;font-weight:900;letter-spacing:-.02em;line-height:1;color:var(--cyan)}
+.why-grid p{margin:12px 0 0;font-size:16px;color:var(--ink-2)}
+.why-grid .src{display:block;font-size:12.5px;margin-top:10px;color:var(--ink-2);opacity:.85}
+@media (max-width:820px){.why-grid{grid-template-columns:minmax(0,1fr)}}
+.truth{margin-top:56px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+.truth blockquote{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.3;font-weight:800;letter-spacing:-.01em;max-width:28em}
+.truth blockquote span{color:var(--cyan)}
+.truth svg{width:58px;height:44px}
+@media (max-width:600px){.truth{grid-template-columns:minmax(0,1fr)}}
+
+/* programme */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1.05fr) 56px minmax(0,1fr);align-items:stretch;margin-top:8px}
+.flow .col{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.flow .col h3{font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:var(--ink-2);margin-bottom:14px}
+.flow .arrow{display:flex;align-items:center;justify-content:center}
+.flow .arrow svg{width:40px;height:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--chip);color:var(--ink);line-height:1.2}
+.chip.out{background:transparent;border:1px solid var(--line)}
+.engine{background:var(--ink) !important;color:var(--bg);border-color:var(--ink) !important;position:relative;overflow:hidden}
+.engine h3{color:var(--cyan) !important}
+.engine .rec{font-size:15px;font-weight:700;margin:0 0 16px}
+.engine .sealed{display:grid;gap:9px}
+.engine .sealed i{display:block;height:12px;border-radius:3px;background:repeating-linear-gradient(115deg,color-mix(in srgb,var(--bg) 22%,transparent) 0 6px,transparent 6px 12px)}
+.engine .sealed i:nth-child(2){width:84%}.engine .sealed i:nth-child(3){width:92%}.engine .sealed i:nth-child(4){width:70%}
+.lockline{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-top:16px;color:var(--cyan)}
+.lockline svg{width:14px;height:14px}
+@media (max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.flow .arrow{height:44px}.flow .arrow svg{transform:rotate(90deg)}}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:56px;border-top:3px solid var(--ink)}
+.phases > div{padding:20px 22px 6px 0}
+.phases .n{font-size:13px;font-weight:800;letter-spacing:.2em;color:var(--cyan)}
+.phases h3{margin:8px 0 8px}
+.phases p{margin:0;font-size:15.5px;color:var(--ink-2)}
+@media (max-width:820px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.phases{grid-template-columns:minmax(0,1fr)}}
+.views{margin-top:64px}
+.views-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:22px}
+.view{border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;background:var(--panel);display:grid;gap:8px}
+.view .top-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.view .k{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.view q{font-size:16.5px;font-weight:700;line-height:1.35;quotes:none}
+.view.new{border-color:var(--cyan)}
+.view .k b{color:var(--cyan)}
+
+/* simulator */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:28px;overflow-x:auto}
+.tabs button{all:unset;cursor:pointer;padding:12px 18px;font-weight:800;font-size:15px;color:var(--ink-2);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--cyan)}
+.tabs button:focus-visible{outline:3px solid var(--cyan)}
+.sim{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px}
+@media (max-width:900px){.sim{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.field{display:grid;gap:8px;margin-bottom:20px}
+.field label{font-size:14px;font-weight:800}
+.field .row{display:flex;gap:12px;align-items:center}
+.field input[type=range]{flex:1;accent-color:var(--cyan);min-width:0}
+.field input[type=number]{width:130px;font:inherit;font-weight:700;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.field .hint{font-size:13px;color:var(--ink-2)}
+details.est{border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+details.est summary{cursor:pointer;font-weight:800;font-size:14.5px}
+.est-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.est-grid .field{margin:0}
+.est-grid input{width:100% !important}
+.est-out{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:14.5px}
+.btn-sm{padding:8px 14px;font-size:13px}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.results > div{padding:18px 16px;background:var(--panel);border-right:1px solid var(--line)}
+.results > div:last-child{border-right:0}
+.results > div.mid{background:var(--ink);color:var(--bg)}
+.results .h{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.results .big{font-size:clamp(24px,2.6vw,32px);font-weight:900;letter-spacing:-.02em;line-height:1.05;margin-top:10px}
+.results .sub{font-size:13.5px;margin-top:4px;opacity:.85}
+.results .mid .big{color:var(--cyan)}
+@media (max-width:560px){.results{grid-template-columns:minmax(0,1fr)}.results > div{border-right:0;border-bottom:1px solid var(--line)}}
+.band-chart{margin-top:22px}
+.band-chart svg{width:100%;height:auto;display:block}
+.crew-ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;padding:9px 16px;font-size:14px;font-weight:800;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--cyan);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--ink)}
+.race{display:grid;gap:16px}
+.lane{display:grid;grid-template-columns:120px minmax(0,1fr) 92px;gap:12px;align-items:center}
+.lane .who{font-weight:800;font-size:14.5px;line-height:1.25}
+.lane .who small{display:block;font-weight:600;color:var(--ink-2);font-size:12.5px}
+.track{height:28px;background:var(--bg-alt);border-radius:3px;position:relative;overflow:hidden}
+.track .fill{position:absolute;inset:0 auto 0 0;background:var(--grey);width:0}
+.lane.ops .track .fill{background:var(--cyan)}
+.track .seams{position:absolute;inset:0;display:flex;pointer-events:none}
+.track .seams i{flex:1;border-right:1px solid color-mix(in srgb,var(--bg) 70%,transparent)}
+.lane .kg{font-weight:900;font-size:18px;text-align:right}
+@media (max-width:560px){.lane{grid-template-columns:1fr 84px}.lane .track{grid-column:1/-1;grid-row:2}}
+.phase-axis{display:grid;grid-template-columns:120px minmax(0,1fr) 92px;gap:12px}
+.phase-axis .ticks{display:flex;font-size:11px;font-weight:700;color:var(--ink-2);letter-spacing:.04em}
+.phase-axis .ticks span{flex:1;text-align:center;line-height:1.2}
+@media (max-width:560px){.phase-axis{display:none}}
+.saved{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.saved > div{border-top:3px solid var(--cyan);padding-top:10px}
+.saved .v{font-size:24px;font-weight:900;letter-spacing:-.01em}
+.saved .l{font-size:13px;color:var(--ink-2);font-weight:600}
+@media (max-width:560px){.saved{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.where{margin-top:24px}
+.where h3{font-size:15px;margin-bottom:12px}
+.bar-row{display:grid;grid-template-columns:170px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:13.5px;margin-bottom:7px}
+.bar-row .b{height:12px;background:var(--cyan);border-radius:2px}
+.bar-row .b.zero{background:var(--line);width:4px !important}
+.bar-row .v{text-align:right;font-weight:800}
+@media (max-width:480px){.bar-row{grid-template-columns:120px minmax(0,1fr) 54px}}
+.guard{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.guard span{font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid var(--line);display:inline-flex;gap:6px;align-items:center}
+.guard span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+/* executive mock */
+.dash{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+.dash-bar{display:flex;align-items:center;gap:16px;padding:10px 16px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;overflow-x:auto}
+.dash-bar span{opacity:.6;white-space:nowrap}
+.dash-bar span.on{opacity:1;color:var(--cyan)}
+.dash-body{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line)}
+.dash-body > div{background:var(--panel);padding:16px}
+.tile .h{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.tile .v{font-size:28px;font-weight:900;letter-spacing:-.02em;margin-top:6px}
+.tile .s{font-size:12.5px;color:var(--ink-2)}
+.span2{grid-column:span 2}.span4{grid-column:1/-1}
+.gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.gauges svg{width:100%;max-width:130px;height:auto}
+.gauges .g-l{font-size:12.5px;font-weight:700;line-height:1.3}
+.months svg{width:100%;height:auto;display:block}
+.locked{position:relative;min-height:150px}
+.locked .blur{filter:blur(6px);opacity:.55;pointer-events:none;user-select:none}
+.locked .badge{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px}
+.locked .badge b{font-size:14px;font-weight:800}
+.locked .badge small{font-size:12.5px;color:var(--ink-2)}
+.locked .badge svg{width:20px;height:20px}
+@media (max-width:760px){.dash-body{grid-template-columns:repeat(2,minmax(0,1fr))}.span2,.span4{grid-column:1/-1}}
+
+/* procedures */
+.gtg-profile{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 6px;overflow-x:auto}
+.gtg-profile svg{display:block;width:100%;min-width:640px;height:auto}
+.ph-hit{cursor:pointer}
+.ph-hit rect{fill:transparent}
+.ph-hit:hover rect,.ph-hit.on rect{fill:var(--chip)}
+.ph-hit:focus-visible{outline:none}
+.ph-hit:focus-visible rect{stroke:var(--cyan);stroke-width:2}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 20px}
+.filters button{all:unset;cursor:pointer;font-size:13.5px;font-weight:700;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--cyan)}
+.procs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.proc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;display:grid;gap:8px;align-content:start}
+.proc .pn{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.proc .code{font-weight:900;font-size:15px;letter-spacing:.06em;color:var(--cyan)}
+.proc .ph{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);text-align:right}
+.proc h3{font-size:17px}
+.proc p{margin:0;font-size:14.5px;color:var(--ink-2);line-height:1.5}
+.proc .fam{justify-self:start;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--chip)}
+.vault{display:grid;gap:12px;align-content:start;border:1px dashed var(--grey);border-radius:var(--r);padding:16px}
+.vault svg{width:26px;height:26px;color:var(--cyan)}
+.vault p{margin:0;font-size:14.5px;font-weight:600}
+
+/* benefits */
+.ben{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.ben > div{padding:26px 24px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:10px;align-content:start;background:var(--bg)}
+.ben .ic{width:40px;height:40px;color:var(--cyan)}
+.ben p{margin:0;font-size:15.5px;color:var(--ink-2)}
+.ben .tag{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.ben > div.feat{background:var(--cyan);color:#fff}
+.ben > div.feat p,.ben > div.feat .tag{color:#fff}
+.ben > div.feat .ic{color:#fff}
+@media (max-width:900px){.ben{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ben{grid-template-columns:minmax(0,1fr)}}
+
+/* iosa */
+.iosa-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:28px;align-items:start}
+@media (max-width:960px){.iosa-grid{grid-template-columns:minmax(0,1fr)}}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--ink-2);background:var(--bg-alt)}
+tr:last-child td{border-bottom:0}
+td.area b{display:block;font-weight:900;font-size:15px}
+td.area span{font-size:13px;color:var(--ink-2)}
+.cov{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:13px;white-space:nowrap}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--cyan)}
+.dots i.f{background:var(--cyan)}
+tr.oos td{color:var(--ink-2)}
+.timeline{display:grid;gap:0;border-left:3px solid var(--cyan);padding-left:20px}
+.timeline > div{padding:0 0 22px;position:relative}
+.timeline > div::before{content:"";position:absolute;left:-28px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan)}
+.timeline .w{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.timeline h3{font-size:17px;margin:4px 0}
+.timeline p{margin:0;font-size:14.5px;color:var(--ink-2)}
+
+/* path */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--panel);display:grid;gap:10px;align-content:start}
+.step .n{font-size:13px;font-weight:800;letter-spacing:.2em;color:var(--cyan)}
+.step .d{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.step p{margin:0;font-size:15px;color:var(--ink-2)}
+.step.first{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.step.first p,.step.first .d{color:color-mix(in srgb,var(--bg) 78%,transparent)}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.platform{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;font-weight:700}
+.platform span{display:inline-flex;align-items:center;gap:8px}
+.platform span::before{content:"";width:14px;height:3px;background:var(--cyan)}
+
+/* partners */
+.partner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media (max-width:900px){.partner{grid-template-columns:minmax(0,1fr)}}
+.list{display:grid;gap:0;margin:22px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.list li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:16px}
+.list li svg{width:18px;height:18px;margin-top:4px;color:var(--cyan)}
+.list li b{display:block;font-weight:800}
+.list li span{color:var(--ink-2);font-size:14.5px}
+.keep{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:28px;align-self:start}
+.keep h3{color:var(--cyan);font-size:13px;letter-spacing:.24em;text-transform:uppercase}
+.keep ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.keep li{display:flex;gap:12px;align-items:flex-start;font-size:16px;font-weight:600}
+.keep li svg{width:16px;height:16px;flex-shrink:0;margin-top:5px;color:var(--cyan)}
+.keep p{font-size:14px;margin:18px 0 0;color:color-mix(in srgb,var(--bg) 75%,transparent)}
+
+/* faq */
+.faq{display:grid;gap:0;border-top:1px solid var(--line);max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:800;font-size:17.5px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:26px;font-weight:300;color:var(--cyan)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0 0 20px;color:var(--ink-2);max-width:46em}
+
+/* contact */
+.contact{background:var(--hero-bg);color:var(--hero-ink)}
+.contact .wrap{padding-block:84px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+@media (max-width:900px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.contact h2{color:var(--hero-ink)}
+.contact .intro{color:var(--hero-soft)}
+.card{background:#fff;color:var(--black);border-radius:var(--r);padding:26px;display:grid;gap:14px}
+.card .who{font-weight:900;font-size:20px}
+.card .role{font-size:14px;color:#55565A;margin-top:-10px}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mail code{font-family:var(--sans);font-weight:800;font-size:16px;user-select:all;background:#F2F4F6;padding:8px 12px;border-radius:var(--r);word-break:break-all}
+.copy{all:unset;cursor:pointer;font-size:13px;font-weight:800;padding:8px 12px;border:1px solid #DADDE1;border-radius:999px}
+.copy:focus-visible{outline:3px solid var(--cyan)}
+.card .btn-ink{background:#231F20;color:#fff;justify-self:start}
+.card .btn-ink:hover{background:#00AEEF}
+.card small{font-size:12.5px;color:#55565A}
+
+footer{background:var(--bg);border-top:1px solid var(--line)}
+footer .wrap{padding-block:40px 48px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 48px}
+footer .logo{height:34px;width:auto}
+footer p{margin:0 0 10px;font-size:13px;color:var(--ink-2);line-height:1.6;max-width:70em}
+@media (max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* motion */
+.plane{offset-rotate:auto}
+@keyframes rise{from{opacity:.0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero h1,.hero .lead{animation:rise .7s ease-out both}
+.hero .lead{animation-delay:.12s}
+@media (prefers-reduced-motion:reduce){.hero h1,.hero .lead{animation:none}.anim{display:none}}
+</style>
+
+
+<style>[hidden]{display:none!important}img{max-width:100%}body{margin:0}</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" data-nav aria-label="OpsKPI by Wingz, back to top">
+      <span class="logo-slot" data-logo></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span class="opskpi">Ops<b>KPI</b></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#programme" data-nav data-i18n="nav1">Programme</a>
+      <a href="#simulator" data-nav data-i18n="nav2">Simulator</a>
+      <a href="#procedures" data-nav data-i18n="nav3">Procedures</a>
+      <a href="#benefits" data-nav data-i18n="nav4">Benefits</a>
+      <a href="#iosa" data-nav>IOSA</a>
+      <a href="#partners" data-nav data-i18n="nav5">Partners</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-en" aria-pressed="true">EN</button>
+      <button type="button" id="lang-pt" aria-pressed="false">PT</button>
+    </div>
+    <a class="btn btn-ink" href="#contact" data-nav data-i18n="cta">Request a briefing</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker"><svg viewBox="0 0 34 18" aria-hidden="true"><path d="M2 17 11 1M10 17 19 1M18 17 27 1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><span data-i18n="kicker">OpsKPI · Airline fuel efficiency</span></p>
+        <h1 id="h1" data-i18n="h1">Every kilo has an owner.</h1>
+      </div>
+      <div>
+        <p class="lead" data-i18n="lead">OpsKPI turns the flights you already operate into a measured fuel programme that crews trust: less fuel, less CO₂, and flight-by-flight evidence for your IOSA audit.</p>
+        <div class="ctas">
+          <a class="btn btn-white" href="#simulator" data-nav data-i18n="cta2">Try the simulator</a>
+          <a class="btn btn-ghost" href="#contact" data-nav data-i18n="cta">Request a briefing</a>
+        </div>
+      </div>
+    </div>
+    <div class="profile-box" id="hero-profile" aria-hidden="true"></div>
+    <p class="heritage" data-i18n="heritage"><strong>Designed and validated with IATA, 2014 to 2016,</strong> on the four phases of the IATA fuel efficiency programme. Rebuilt in 2026 for today's data, emissions and audit demands.</p>
+    <div class="stats num">
+      <div><div class="v">2–5%</div><div class="l" data-i18n="s1">of the fuel budget, IATA FEMIG range</div></div>
+      <div><div class="v">99</div><div class="l" data-i18n="s2">KPIs across 7 role views</div></div>
+      <div><div class="v">15</div><div class="l" data-i18n="s3">crew procedures, gate to gate</div></div>
+      <div><div class="v">8</div><div class="l" data-i18n="s4">data sources, one record per flight</div></div>
+      <div><div class="v">12</div><div class="l" data-i18n="s5">weeks to first proof</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILM -->
+<section class="band film-band" id="film" aria-labelledby="film-h">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:28px">
+      <p class="eyebrow"><svg viewBox="0 0 28 15" aria-hidden="true"><path d="M2 14 9 1M8.5 14 15.5 1M15 14 22 1" stroke="#00AEEF" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span data-i18n="film-e">The film</span></p>
+      <h2 id="film-h" data-i18n="film-h">OpsKPI in 75 seconds.</h2>
+    </div>
+    <div class="film-box"><video id="film-video" src="OpsKPI_Film.mp4" controls playsinline preload="metadata" aria-label="OpsKPI film, 75 seconds"></video></div>
+    <p class="note" data-i18n="film-note">Figures in the two-crew and executive scenes are illustrative, for DemoAir, a fictional airline.</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="band" id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><svg viewBox="0 0 28 15" aria-hidden="true"><path d="M2 14 9 1M8.5 14 15.5 1M15 14 22 1" stroke="#00AEEF" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span data-i18n="why-e">Why now</span></p>
+      <h2 id="why-h" data-i18n="why-h">The cheapest fuel is the fuel you never load.</h2>
+      <p class="intro" data-i18n="why-p">Fuel is close to a third of an airline's operating costs, and its price more than doubled in a year. Most of the waste is not in the engines. It sits in habits, buffers and data that nobody joins up.</p>
+    </div>
+    <div class="why-grid num">
+      <div><div class="v" data-i18n="w1v">31.4%</div><p data-i18n="w1">Fuel share of industry operating costs.</p><span class="src" data-i18n="w1s">IATA, June 2026</span></div>
+      <div><div class="v">+111%</div><p data-i18n="w2">Jet fuel price, year on year.</p><span class="src" data-i18n="w2s">IATA Jet Fuel Price Monitor, October 2026</span></div>
+      <div><div class="v" data-i18n="w3v">Ed. 18</div><p data-i18n="w3">IOSA now assesses maturity, and safety risk at the flight-planning stage.</p><span class="src" data-i18n="w3s">IATA IOSA Standards Manual, Edition 18</span></div>
+    </div>
+    <div class="truth">
+      <svg viewBox="0 0 58 44" aria-hidden="true"><path d="M3 41 24 3M17 41 38 3M31 41 52 3" stroke="#00AEEF" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+      <blockquote data-i18n="truth">Nobody is questioned for carrying too much fuel. Crews are questioned for carrying too little. <span>OpsKPI moves the conversation from cushion to confidence.</span></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMME -->
+<section class="band alt" id="programme" aria-labelledby="prog-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><svg viewBox="0 0 28 15" aria-hidden="true"><path d="M2 14 9 1M8.5 14 15.5 1M15 14 22 1" stroke="#00AEEF" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span data-i18n="prog-e">The programme</span></p>
+      <h2 id="prog-h" data-i18n="prog-h">From data you already own to savings you can prove.</h2>
+      <p class="intro" data-i18n="prog-p">No new sensors and no new aircraft software. OpsKPI joins what your systems already record, measures every flight the same way, and gives each role the view it needs.</p>
+    </div>
+    <div class="flow">
+      <div class="col">
+        <h3 data-i18n="in-h">Your data in</h3>
+        <div class="chips" id="sources"></div>
+      </div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 22"><path d="M2 3h22l12 8-12 8H2" fill="none" stroke="#00AEEF" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
+      <div class="col engine">
+        <h3 data-i18n="en-h">OpsKPI engine</h3>
+        <p class="rec" data-i18n="en-p">One validated record per flight, measured against your own baseline.</p>
+        <div class="sealed" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="lockline"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v8H3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="en-l">Proprietary method. Shown under NDA.</span></div>
+      </div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 22"><path d="M2 3h22l12 8-12 8H2" fill="none" stroke="#00AEEF" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
+      <div class="col">
+        <h3 data-i18n="out-h">Decisions out</h3>
+        <div class="chips" id="outputs"></div>
+      </div>
+    </div>
+
+    <div class="phases">
+      <div><div class="n">01</div><h3 data-i18n="p1h">Set up</h3><p data-i18n="p1">Fuel team, scope, data access and governance agreed with your operations and IT.</p></div>
+      <div><div class="n">02</div><h3 data-i18n="p2h">Baseline</h3><p data-i18n="p2">Your historical flights show where every kilo goes today, by fleet, route and station.</p></div>
+      <div><div class="n">03</div><h3 data-i18n="p3h">Plan</h3><p data-i18n="p3">Opportunities sized, procedures selected, safety risk assessed, targets set.</p></div>
+      <div><div class="n">04</div><h3 data-i18n="p4h">Execute and sustain</h3><p data-i18n="p4">Crews fly, OpsKPI measures, monthly feedback closes the loop.</p></div>
+    </div>
+    <p class="note" data-i18n="ph-note">The four phases follow the IATA fuel efficiency programme that OpsKPI was built on.</p>
+
+    <div class="views">
+      <h3 data-i18n="views-h">Seven role views, plus a new emissions view.</h3>
+      <div class="views-grid" id="views"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULATOR -->
+<section class="band" id="simulator" aria-labelledby="sim-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><svg viewBox="0 0 28 15" aria-hidden="true"><path d="M2 14 9 1M8.5 14 15.5 1M15 14 22 1" stroke="#00AEEF" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span data-i18n="sim-e">Simulations</span></p>
+      <h2 id="sim-h" data-i18n="sim-h">See what is at stake before you share a single file.</h2>
+      <p class="intro" data-i18n="sim-p">Three simple views of what OpsKPI does. The full simulations, with your fleet and stations, run in a guided briefing.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Simulations">
+      <button role="tab" id="tab-1" aria-controls="pane-1" aria-selected="true" data-i18n="t1">Fuel at stake</button>
+      <button role="tab" id="tab-2" aria-controls="pane-2" aria-selected="false" tabindex="-1" data-i18n="t2">Two crews, one flight</button>
+      <button role="tab" id="tab-3" aria-controls="pane-3" aria-selected="false" tabindex="-1" data-i18n="t3">Executive view</button>
+    </div>
+
+    <!-- pane 1 -->
+    <div role="tabpanel" id="pane-1" aria-labelledby="tab-1">
+      <div class="sim">
+        <div class="panel">
+          <div class="field">
+            <label for="fuel-n" data-i18n="c-fuel">Annual fuel burn (tonnes)</label>
+            <div class="row"><input type="range" id="fuel-r" min="0" max="1000" step="1" aria-label="Annual fuel burn"><input type="number" id="fuel-n" min="5000" max="5000000" step="1000"></div>
+          </div>
+          <div class="field">
+            <label for="price-n" data-i18n="c-price">Fuel price (USD per tonne)</label>
+            <div class="row"><input type="range" id="price-r" min="500" max="2500" step="10" aria-label="Fuel price"><input type="number" id="price-n" min="300" max="4000" step="10"></div>
+            <span class="hint" data-i18n="c-price-h">Default: IATA Jet Fuel Price Monitor, November 2026. Set your own contract price.</span>
+          </div>
+          <details class="est">
+            <summary data-i18n="c-est">Not sure? Estimate from your fleet</summary>
+            <div class="est-grid">
+              <div class="field"><label for="nb" data-i18n="c-nb">Narrowbody aircraft</label><input type="number" id="nb" min="0" max="900" value="20"></div>
+              <div class="field"><label for="wb" data-i18n="c-wb">Widebody aircraft</label><input type="number" id="wb" min="0" max="400" value="8"></div>
+              <div class="field"><label for="nbh" data-i18n="c-nbh">Narrowbody block hours per day</label><input type="number" id="nbh" min="1" max="18" value="9"></div>
+              <div class="field"><label for="wbh" data-i18n="c-wbh">Widebody block hours per day</label><input type="number" id="wbh" min="1" max="20" value="13"></div>
+            </div>
+            <div class="est-out"><span><span data-i18n="c-est-r">Rough estimate:</span> <b class="num" id="est-v"></b></span><button type="button" class="btn btn-ink btn-sm" id="est-use" data-i18n="c-use">Use this estimate</button></div>
+            <p class="small" data-i18n="c-est-n">Typical burn of 2.5 t per block hour for a narrowbody and 6 t for a widebody. A rough guide only.</p>
+          </details>
+        </div>
+        <div>
+          <div class="results num" aria-live="polite">
+            <div><div class="h" data-i18n="r-low">2% · Prudent</div><div class="big" id="r1-usd"></div><div class="sub" id="r1-t"></div><div class="sub" id="r1-c"></div></div>
+            <div class="mid"><div class="h" data-i18n="r-mid">3.5% · Mid-range</div><div class="big" id="r2-usd"></div><div class="sub" id="r2-t"></div><div class="sub" id="r2-c"></div></div>
+            <div><div class="h" data-i18n="r-high">5% · Strong</div><div class="big" id="r3-usd"></div><div class="sub" id="r3-t"></div><div class="sub" id="r3-c"></div></div>
+          </div>
+          <div class="band-chart" id="band-chart"></div>
+          <p class="note" data-i18n="c-note">A well-run fuel efficiency programme reduces the fuel budget by 2 to 5% (IATA FEMIG). CO₂ at 3.16 t per tonne of fuel. Your own figure is sized on your data in the Fuel and IOSA Evidence Snapshot.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- pane 2 -->
+    <div role="tabpanel" id="pane-2" aria-labelledby="tab-2" hidden>
+      <div class="crew-ctrl">
+        <div class="seg" role="group" aria-label="Scenario">
+          <button type="button" id="sc-normal" aria-pressed="true" data-i18n="sc1">Normal day</button>
+          <button type="button" id="sc-storm" aria-pressed="false" data-i18n="sc2">Safety override day</button>
+        </div>
+        <button type="button" class="btn btn-ink btn-sm" id="fly" data-i18n="fly">Fly the sector again</button>
+      </div>
+      <p class="small" id="sc-desc" style="max-width:52em;margin:0 0 22px"></p>
+      <div class="panel">
+        <div class="race">
+          <div class="phase-axis" aria-hidden="true"><span></span><div class="ticks" id="ticks"></div><span></span></div>
+          <div class="lane hab"><div class="who"><span data-i18n="crewA">Crew A</span><small data-i18n="crewA2">Flies by habit</small></div><div class="track"><div class="fill" id="fill-a"></div><div class="seams" id="seams-a"></div></div><div class="kg num" id="kg-a"></div></div>
+          <div class="lane ops"><div class="who"><span data-i18n="crewB">Crew B</span><small data-i18n="crewB2">Flies with OpsKPI</small></div><div class="track"><div class="fill" id="fill-b"></div><div class="seams" id="seams-b"></div></div><div class="kg num" id="kg-b"></div></div>
+        </div>
+        <div class="saved num">
+          <div><div class="v" id="sv-kg"></div><div class="l" data-i18n="sv1">fuel saved on this flight</div></div>
+          <div><div class="v" id="sv-pc"></div><div class="l" data-i18n="sv2">of gate-to-gate fuel</div></div>
+          <div><div class="v" id="sv-co2"></div><div class="l" data-i18n="sv3">CO₂ avoided</div></div>
+          <div><div class="v" id="sv-elig"></div><div class="l" data-i18n="sv4">procedures eligible today</div></div>
+        </div>
+        <div class="where">
+          <h3 data-i18n="where">Where the kilos came from, by phase</h3>
+          <div id="bars"></div>
+        </div>
+        <div class="guard" id="guard"></div>
+      </div>
+      <p class="note" data-i18n="crew-note">Illustrative A320-family sector of about two hours for DemoAir, a fictional airline. Procedure-level gains, eligibility rules and the full nine-phase simulation are part of the licensed programme.</p>
+    </div>
+
+    <!-- pane 3 -->
+    <div role="tabpanel" id="pane-3" aria-labelledby="tab-3" hidden>
+      <div class="dash">
+        <div class="dash-bar"><b style="color:var(--cyan)">DemoAir</b><span class="on" data-i18n="d-ex">Executive</span><span data-i18n="d-sum">Summary</span><span data-i18n="d-dsp">Dispatch</span><span data-i18n="d-fo">Flight ops</span><span>APU</span><span data-i18n="d-me">M&amp;E</span><span data-i18n="d-wt">Weight</span></div>
+        <div class="dash-body num">
+          <div class="tile"><div class="h" data-i18n="d1">Fuel saved, year to date</div><div class="v" data-i18n="d1v">3,612 t</div><div class="s" data-i18n="d1s">January to November</div></div>
+          <div class="tile"><div class="h" data-i18n="d2">Value</div><div class="v" data-i18n="d2v">USD 4.4m</div><div class="s" data-i18n="d2s">at USD 1,220 per tonne</div></div>
+          <div class="tile"><div class="h" data-i18n="d3">CO₂ avoided</div><div class="v" data-i18n="d3v">11,414 t</div><div class="s" data-i18n="d3s">3.16 t per tonne of fuel</div></div>
+          <div class="tile"><div class="h" data-i18n="d4">Share of fleet fuel</div><div class="v" data-i18n="d4v">2.5%</div><div class="s" data-i18n="d4s">inside the IATA 2 to 5% range</div></div>
+          <div class="span2"><div class="tile"><div class="h" data-i18n="d5">Scorecard</div></div><div class="gauges" id="gauges"></div></div>
+          <div class="span2 months"><div class="tile"><div class="h" data-i18n="d6">Fuel saved by month (t)</div></div><div id="months"></div></div>
+          <div class="span2 locked"><div class="blur" aria-hidden="true" id="blur1"></div><div class="badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v8H3z" fill="none" stroke="#00AEEF" stroke-width="1.6"/></svg><b data-i18n="lk1">Breakdown by fleet and initiative</b><small data-i18n="lk">Shown in a guided briefing</small></div></div>
+          <div class="span2 locked"><div class="blur" aria-hidden="true" id="blur2"></div><div class="badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v8H3z" fill="none" stroke="#00AEEF" stroke-width="1.6"/></svg><b data-i18n="lk2">Fuel burn degradation by tail</b><small data-i18n="lk">Shown in a guided briefing</small></div></div>
+        </div>
+      </div>
+      <p class="note" data-i18n="dash-note">Concept screen with illustrative data for DemoAir, a fictional airline. Each of the seven role views opens the same flights from a different angle.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCEDURES -->
+<section class="band alt" id="procedures" aria-labelledby="proc-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><svg viewBox="0 0 28 15" aria-hidden="true"><path d="M2 14 9 1M8.5 14 15.5 1M15 14 22 1" stroke="#00AEEF" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span data-i18n="proc-e">Gate to gate</span></p>
+      <h2 id="proc-h" data-i18n="proc-h">15 crew procedures. One flight profile.</h2>
+      <p class="intro" data-i18n="proc-p">Each procedure is a recommendation your airline adopts into its Operations Manual after its own safety risk assessment. The commander always has the final word, and OpsKPI counts a procedure only on flights where it was eligible.</p>
+    </div>
+    <div class="gtg-profile" id="gtg-profile"></div>
+    <div class="filters" id="filters" role="group" aria-label="Flight phase"></div>
+    <div class="procs" id="procs"></div>
+
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="band" id="benefits" aria-labelledby="ben-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><svg viewBox="0 0 28 15" aria-hidden="true"><path d="M2 14 9 1M8.5 14 15.5 1M15 14 22 1" stroke="#00AEEF" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span data-i18n="ben-e">Airline benefits</span></p>
+      <h2 id="ben-h" data-i18n="ben-h">More than fuel.</h2>
+      <p class="intro" data-i18n="ben-p">Fuel pays for the programme. The same flight record also serves safety, compliance, emissions, ground operations and engineering.</p>
+    </div>
+    <div class="ben" id="ben"></div>
+  </div>
+</section>
+
+<!-- IOSA -->
+<section class="band alt" id="iosa" aria-labelledby="iosa-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><svg viewBox="0 0 28 15" aria-hidden="true"><path d="M2 14 9 1M8.5 14 15.5 1M15 14 22 1" stroke="#00AEEF" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span data-i18n="io-e">IOSA compliance</span></p>
+      <h2 id="iosa-h" data-i18n="io-h">Evidence your IOSA auditor can see.</h2>
+      <p class="intro" data-i18n="io-p">IOSA Edition 18 assesses how mature your safety management is, not only whether a procedure exists. OpsKPI produces fuel and flight operations evidence as you fly, so audit preparation becomes a report rather than a project.</p>
+    </div>
+    <div class="iosa-grid">
+      <div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th scope="col" data-i18n="th1">IOSA area</th><th scope="col" data-i18n="th2">Coverage</th><th scope="col" data-i18n="th3">What the auditor looks at</th><th scope="col" data-i18n="th4">What OpsKPI adds</th></tr></thead>
+            <tbody id="iosa-rows"></tbody>
+          </table>
+        </div>
+        <p class="note" data-i18n="io-note">Indicative mapping at area level. Conformity is decided by the IOSA audit. OpsKPI does not replace your manuals, your SMS or your flight data analysis programme. IOSA is an IATA programme; no endorsement is implied.</p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:18px" data-i18n="tl-h">Audit-ready faster</h3>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATH -->
+<section class="band" id="start" aria-labelledby="start-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><svg viewBox="0 0 28 15" aria-hidden="true"><path d="M2 14 9 1M8.5 14 15.5 1M15 14 22 1" stroke="#00AEEF" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span data-i18n="st-e">How to start</span></p>
+      <h2 id="start-h" data-i18n="st-h">Start small. Prove it. Then scale.</h2>
+    </div>
+    <div class="steps" id="steps"></div>
+    <div class="platform" id="platform"></div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="band alt" id="partners" aria-labelledby="pa-h">
+  <div class="wrap partner">
+    <div>
+      <p class="eyebrow"><svg viewBox="0 0 28 15" aria-hidden="true"><path d="M2 14 9 1M8.5 14 15.5 1M15 14 22 1" stroke="#00AEEF" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span data-i18n="pa-e">Partners</span></p>
+      <h2 id="pa-h" data-i18n="pa-h">For consulting and technology partners.</h2>
+      <p class="intro" data-i18n="pa-p">OpsKPI is available to selected partners under licence, with co-delivery and knowledge transfer from the team that built it.</p>
+      <ul class="list" id="pa-list"></ul>
+    </div>
+    <div class="keep">
+      <h3 data-i18n="kp-h">Kept for the briefing room</h3>
+      <ul id="kp-list"></ul>
+      <p data-i18n="kp-p">OpsKPI and its method are owned by Wingz. Documentation is released under a non-disclosure agreement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><svg viewBox="0 0 28 15" aria-hidden="true"><path d="M2 14 9 1M8.5 14 15.5 1M15 14 22 1" stroke="#00AEEF" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span data-i18n="fq-e">Questions</span></p>
+      <h2 id="faq-h" data-i18n="fq-h">What flight operations ask us first.</h2>
+    </div>
+    <div class="faq" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact" aria-labelledby="ct-h">
+  <div class="wrap">
+    <div>
+      <h2 id="ct-h" data-i18n="ct-h">Talk to the team that built it.</h2>
+      <p class="intro" data-i18n="ct-p">Ask for a 45-minute briefing with the full simulations, or start straight away with the Fuel and IOSA Evidence Snapshot on three months of your own data.</p>
+    </div>
+    <div class="card">
+      <div class="who">Nuno Esculcas</div>
+      <div class="role" data-i18n="ct-role">OpsKPI programme, Wingz</div>
+      <div class="mail"><code id="mail">nuno.esculcas@outlook.com</code><button type="button" class="copy" id="copy" data-i18n="copy">Copy</button></div>
+      <a class="btn btn-ink" id="mailto" href="mailto:nuno.esculcas@outlook.com?subject=OpsKPI%20briefing%20request" data-i18n="ct-btn">Email Nuno</a>
+      <small data-i18n="ct-small">Please include your airline, fleet and the role you work in.</small>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-logo></span>
+    <div>
+      <p data-i18n="f1">OpsKPI is a Wingz solution. © 2026 Wingz. All rights reserved. The OpsKPI method, KPI library, savings rules and data model are proprietary.</p>
+      <p data-i18n="f2">OpsKPI was designed and validated with IATA between 2014 and 2016. IATA is not a party to this offer and does not endorse it. IATA and IOSA are marks of the International Air Transport Association.</p>
+      <p data-i18n="f3">Simulations use DemoAir, a fictional airline, with illustrative data. Market figures: IATA (June and October 2026); fuel price default from the IATA Jet Fuel Price Monitor, November 2026; programme range from IATA FEMIG; crew study by Gosnell, List and Metcalfe (NBER working paper 22316). Figures are indicative and are not an offer or a guarantee of savings.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const LOGO={"a": ["M 397 163.12 L 434.79 98.89 L 434.79 93.21 C 434.07 93.39 433.42 93.84 432.99 94.56 L 395.1 158.85 C 394.07 160.59 395.12 162.72 397 163.12", "M 434.79 113.43 L 434.79 106.28 L 401.3 163.2 L 405.51 163.2 Z M 434.79 113.43", "M 409.86 163.2 L 412.34 163.2 C 413.39 163.2 414.36 162.64 414.89 161.75 L 434.79 128 L 434.79 120.81 Z M 409.86 163.2", "M 474.71 163.12 L 436.92 98.89 L 436.92 93.21 C 437.64 93.39 438.3 93.84 438.72 94.56 L 476.62 158.85 C 477.64 160.59 476.59 162.72 474.71 163.12", "M 436.92 113.43 L 436.92 106.28 L 470.41 163.2 L 466.2 163.2 Z M 436.92 113.43", "M 461.86 163.2 L 459.38 163.2 C 458.32 163.2 457.35 162.64 456.82 161.75 L 436.92 128 L 436.92 120.81 Z M 461.86 163.2"], "b": ["M 416.74 117.9 L 407.64 102.41 C 407.15 101.57 406.24 101.06 405.26 101.06 L 402.57 101.06 L 414.69 121.39 Z M 416.74 117.9", "M 412.52 125.06 L 398.21 101.06 L 393.98 101.06 L 410.42 128.62 Z M 412.52 125.06", "M 408.25 132.3 L 389.64 101.08 C 387.71 101.29 386.56 103.39 387.57 105.1 L 405.9 136.3 Z M 408.25 132.3", "M 454.97 117.9 L 464.07 102.41 C 464.57 101.57 465.47 101.06 466.45 101.06 L 469.15 101.06 L 457.03 121.39 Z M 454.97 117.9", "M 459.2 125.06 L 473.51 101.06 L 477.73 101.06 L 461.29 128.62 Z M 459.2 125.06", "M 463.46 132.3 L 482.08 101.08 C 484.01 101.29 485.15 103.39 484.15 105.1 L 465.82 136.3 Z M 463.46 132.3"], "w": "M 556.6 135.18 C 551.02 135.18 546.65 130.98 546.65 125.61 C 546.65 120.12 550.8 116.14 556.52 116.14 C 557.82 116.14 559.34 116.31 560.31 116.55 C 561.16 116.78 561.6 116.99 562.58 117.52 L 563.04 117.78 L 561.74 120.59 L 561.2 120.29 C 560.88 120.11 560.64 120 560.46 119.91 L 560.29 119.82 C 559.34 119.44 558.04 119.21 556.73 119.21 C 554.43 119.21 552.98 119.79 551.73 121.21 C 550.7 122.39 550.14 123.9 550.14 125.45 C 550.14 129.31 553.11 132.12 557.21 132.12 C 557.95 132.12 558.48 132.06 559.55 131.85 L 559.55 125.99 L 562.88 125.99 L 562.88 134.01 L 562.51 134.15 C 561.89 134.38 561.44 134.51 561.18 134.58 C 560 134.94 558.2 135.18 556.6 135.18 M 505.05 135.18 L 502.27 128.02 L 499.46 135.18 L 497.51 135.18 L 490.03 116.43 L 493.61 116.43 L 498.6 129.67 L 500.75 124.17 L 497.77 116.43 L 500.98 116.43 L 502.36 119.96 L 503.74 116.43 L 506.78 116.43 L 503.87 123.86 L 506.12 129.62 L 510.9 116.43 L 514.29 116.43 L 507.2 135.18 Z M 538.81 135 L 529.99 121.59 L 529.99 134.84 L 526.66 134.84 L 526.66 116.43 L 530.4 116.43 L 538.89 129.28 L 538.89 116.43 L 542.23 116.43 L 542.23 135 Z M 566.63 134.84 L 566.63 133.11 L 576.3 119.36 L 566.63 119.36 L 566.63 116.43 L 580.94 116.43 L 580.94 118.32 L 571.29 131.91 L 581.42 131.91 L 581.42 134.84 Z M 517.34 116.43 L 520.67 116.43 L 520.67 134.84 L 517.34 134.84 Z M 517.34 116.43"};
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const NS="http://www.w3.org/2000/svg";
+let L="en";
+const tx=o=>(o&&typeof o==="object")?(o[L]??o.en):o;
+
+/* ---------- static Portuguese copy (Angola, pre-1990 spelling) ---------- */
+const PT={
+"nav1":"Programa","nav2":"Simulador","nav3":"Procedimentos","nav4":"Benefícios","nav5":"Parceiros",
+"cta":"Pedir uma apresentação","cta2":"Experimente o simulador",
+"kicker":"OpsKPI · Eficiência de combustível para companhias aéreas",
+"h1":"Cada quilo tem um dono.",
+"lead":"O OpsKPI transforma os voos que já opera num programa de combustível medido e em que as tripulações confiam: menos combustível, menos CO₂ e evidência, voo a voo, para a sua auditoria IOSA.",
+"heritage":"<strong>Concebido e validado com a IATA, de 2014 a 2016,</strong> sobre as quatro fases do programa de eficiência de combustível da IATA. Reconstruído em 2026 para as exigências actuais de dados, emissões e auditoria.",
+"s1":"do orçamento de combustível, intervalo IATA FEMIG","s2":"KPIs em 7 vistas por função","s3":"procedimentos de tripulação, de porta a porta","s4":"fontes de dados, um registo por voo","s5":"semanas até à primeira prova",
+"film-e":"O filme","film-h":"O OpsKPI em 75 segundos.","film-note":"Os números das cenas das duas tripulações e da vista executiva são ilustrativos, da DemoAir, uma companhia fictícia.","why-e":"Porquê agora","why-h":"O combustível mais barato é o que nunca se carrega.",
+"why-p":"O combustível representa perto de um terço dos custos operacionais de uma companhia aérea e o seu preço mais do que duplicou num ano. A maior parte do desperdício não está nos motores. Está em hábitos, margens e dados que ninguém cruza.",
+"w1v":"31,4%","w1":"Peso do combustível nos custos operacionais do sector.","w1s":"IATA, Junho de 2026",
+"w2":"Preço do jet fuel, em termos homólogos.","w2s":"IATA Jet Fuel Price Monitor, Outubro de 2026",
+"w3v":"Ed. 18","w3":"A IOSA avalia agora a maturidade, e o risco de segurança na fase de planeamento do voo.","w3s":"IATA IOSA Standards Manual, Edição 18",
+"truth":"Ninguém é questionado por levar combustível a mais. As tripulações são questionadas por levarem a menos. <span>O OpsKPI leva a conversa da margem para a confiança.</span>",
+"prog-e":"O programa","prog-h":"Dos dados que já tem às poupanças que consegue provar.",
+"prog-p":"Sem novos sensores nem novo software a bordo. O OpsKPI junta o que os seus sistemas já registam, mede todos os voos da mesma forma e dá a cada função a vista de que precisa.",
+"in-h":"Os seus dados","en-h":"Motor OpsKPI","en-p":"Um registo validado por voo, medido face à sua própria linha de base.","en-l":"Método proprietário. Apresentado sob NDA.","out-h":"Decisões",
+"p1h":"Arranque","p1":"Equipa de combustível, âmbito, acesso a dados e governação acordados com as operações e as TI.",
+"p2h":"Linha de base","p2":"Os seus voos históricos mostram para onde vai hoje cada quilo, por frota, rota e escala.",
+"p3h":"Plano","p3":"Oportunidades dimensionadas, procedimentos seleccionados, risco de segurança avaliado, metas definidas.",
+"p4h":"Execução e controlo","p4":"As tripulações voam, o OpsKPI mede e o retorno mensal fecha o ciclo.",
+"ph-note":"As quatro fases seguem o programa de eficiência de combustível da IATA sobre o qual o OpsKPI foi construído.",
+"views-h":"Sete vistas por função e uma nova vista de emissões.",
+"sim-e":"Simulações","sim-h":"Veja o que está em jogo antes de partilhar um único ficheiro.",
+"sim-p":"Três vistas simples do que o OpsKPI faz. As simulações completas, com a sua frota e as suas escalas, são feitas numa apresentação guiada.",
+"t1":"Combustível em jogo","t2":"Duas tripulações, um voo","t3":"Vista executiva",
+"c-fuel":"Consumo anual de combustível (toneladas)","c-price":"Preço do combustível (USD por tonelada)",
+"c-price-h":"Valor por omissão: IATA Jet Fuel Price Monitor, Novembro de 2026. Indique o seu preço de contrato.",
+"c-est":"Não sabe? Estime a partir da frota","c-nb":"Aviões de corredor único","c-wb":"Aviões de fuselagem larga","c-nbh":"Horas bloco por dia, corredor único","c-wbh":"Horas bloco por dia, fuselagem larga",
+"c-est-r":"Estimativa:","c-use":"Usar esta estimativa","c-est-n":"Consumo típico de 2,5 t por hora bloco num avião de corredor único e 6 t num de fuselagem larga. Apenas uma referência.",
+"r-low":"2% · Prudente","r-mid":"3,5% · Intermédio","r-high":"5% · Forte",
+"c-note":"Um programa de eficiência de combustível bem executado reduz o orçamento de combustível entre 2 e 5% (IATA FEMIG). CO₂ a 3,16 t por tonelada de combustível. O seu valor é dimensionado com os seus dados no Fuel and IOSA Evidence Snapshot.",
+"sc1":"Dia normal","sc2":"Dia de excepção de segurança","fly":"Voar o sector de novo",
+"crewA":"Tripulação A","crewA2":"Voa por hábito","crewB":"Tripulação B","crewB2":"Voa com o OpsKPI",
+"sv1":"de combustível poupado neste voo","sv2":"do combustível de porta a porta","sv3":"de CO₂ evitado","sv4":"procedimentos elegíveis hoje",
+"where":"De onde vieram os quilos, por fase",
+"crew-note":"Sector ilustrativo de cerca de duas horas, família A320, da DemoAir, uma companhia fictícia. Os ganhos por procedimento, as regras de elegibilidade e a simulação completa em nove fases fazem parte do programa licenciado.",
+"d-ex":"Executiva","d-sum":"Resumo","d-dsp":"Despacho","d-fo":"Operações de voo","d-me":"M&amp;E","d-wt":"Peso",
+"d1":"Combustível poupado no ano","d1v":"3 612 t","d1s":"Janeiro a Novembro","d2":"Valor","d2v":"USD 4,4 M","d2s":"a USD 1220 por tonelada",
+"d3":"CO₂ evitado","d3v":"11 414 t","d3s":"3,16 t por tonelada de combustível","d4":"Peso no combustível da frota","d4v":"2,5%","d4s":"dentro do intervalo IATA de 2 a 5%",
+"d5":"Indicadores","d6":"Combustível poupado por mês (t)","lk1":"Repartição por frota e iniciativa","lk2":"Degradação do consumo por avião","lk":"Apresentado numa sessão guiada",
+"dash-note":"Ecrã conceptual com dados ilustrativos da DemoAir, uma companhia fictícia. Cada uma das sete vistas por função abre os mesmos voos sob um ângulo diferente.",
+"proc-e":"De porta a porta","proc-h":"15 procedimentos de tripulação. Um perfil de voo.",
+"proc-p":"Cada procedimento é uma recomendação que a sua companhia adopta no Manual de Operações após a sua própria avaliação de risco de segurança. O comandante tem sempre a última palavra, e o OpsKPI só conta um procedimento nos voos em que era elegível.",
+"vault":"As condições de elegibilidade, os ganhos por tipo de avião, a evidência de cada procedimento e o manual do piloto são partilhados com as companhias sob licença.",
+"ben-e":"Benefícios para a companhia","ben-h":"Mais do que combustível.",
+"ben-p":"O combustível paga o programa. O mesmo registo de voo serve também a segurança, a conformidade, as emissões, as operações em terra e a engenharia.",
+"io-e":"Conformidade IOSA","io-h":"Evidência que o seu auditor IOSA consegue ver.",
+"io-p":"A Edição 18 da IOSA avalia a maturidade da sua gestão da segurança, e não apenas se um procedimento existe. O OpsKPI produz evidência de combustível e de operações de voo à medida que voa, e a preparação da auditoria passa a ser um relatório em vez de um projecto.",
+"th1":"Área IOSA","th2":"Cobertura","th3":"O que o auditor verifica","th4":"O que o OpsKPI acrescenta",
+"io-note":"Correspondência indicativa ao nível da área. A conformidade é decidida pela auditoria IOSA. O OpsKPI não substitui os seus manuais, o seu SMS nem o seu programa de análise de dados de voo. A IOSA é um programa da IATA; não está implícito qualquer aval.",
+"tl-h":"Pronto para a auditoria mais cedo",
+"st-e":"Como começar","st-h":"Comece pequeno. Prove. Depois escale.",
+"pa-e":"Parceiros","pa-h":"Para parceiros de consultoria e tecnologia.",
+"pa-p":"O OpsKPI está disponível para parceiros seleccionados sob licença, com co-execução e transferência de conhecimento da equipa que o construiu.",
+"kp-h":"Reservado para a sala de reuniões","kp-p":"O OpsKPI e o seu método são propriedade da Wingz. A documentação é cedida mediante acordo de confidencialidade.",
+"fq-e":"Perguntas","fq-h":"O que as operações de voo nos perguntam primeiro.",
+"ct-h":"Fale com a equipa que o construiu.",
+"ct-p":"Peça uma apresentação de 45 minutos com as simulações completas, ou comece já com o Fuel and IOSA Evidence Snapshot sobre três meses dos seus próprios dados.",
+"ct-role":"Programa OpsKPI, Wingz","copy":"Copiar","ct-btn":"Enviar email ao Nuno","ct-small":"Indique a sua companhia, a frota e a sua função.",
+"f1":"O OpsKPI é uma solução Wingz. © 2026 Wingz. Todos os direitos reservados. O método, a biblioteca de KPIs, as regras de poupança e o modelo de dados do OpsKPI são proprietários.",
+"f2":"O OpsKPI foi concebido e validado com a IATA entre 2014 e 2016. A IATA não é parte desta oferta nem a endossa. IATA e IOSA são marcas da International Air Transport Association.",
+"f3":"As simulações usam a DemoAir, uma companhia fictícia, com dados ilustrativos. Números de mercado: IATA (Junho e Outubro de 2026); preço do combustível por omissão do IATA Jet Fuel Price Monitor, Novembro de 2026; intervalo do programa da IATA FEMIG; estudo com tripulações de Gosnell, List e Metcalfe (NBER, documento de trabalho 22316). Os valores são indicativos e não constituem oferta nem garantia de poupança."
+};
+const EN={};
+const EN_VAULT="Eligibility gates, gains per aircraft type, the evidence behind each procedure and the pilot manual are shared with airlines under licence.";
+document.querySelectorAll("[data-i18n]").forEach(el=>{EN[el.dataset.i18n]=el.innerHTML;});
+
+/* ---------- numbers ---------- */
+const nf=(n,d=0)=>new Intl.NumberFormat(L==="pt"?"pt-PT":"en-US",{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+function usd(v){
+  if(v>=1e9) return "USD "+nf(v/1e9,1)+(L==="pt"?" mil M":"bn");
+  if(v>=1e6) return "USD "+nf(v/1e6,v>=1e8?0:1)+(L==="pt"?" M":"m");
+  if(v>=1e3) return "USD "+nf(v/1e3,0)+(L==="pt"?" mil":"k");
+  return "USD "+nf(v,0);
+}
+
+/* ---------- logo (original Wingz vector paths, SERVICES line removed) ---------- */
+function logoSVG(a,b,h){
+  const s=document.createElementNS(NS,"svg");
+  s.setAttribute("viewBox","385 91 198 74");s.setAttribute("class","logo");s.setAttribute("role","img");s.setAttribute("aria-label","Wingz");
+  if(h) s.style.height=h;
+  LOGO.a.forEach(d=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("fill",a);s.appendChild(p);});
+  LOGO.b.forEach(d=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("fill",b);s.appendChild(p);});
+  const w=document.createElementNS(NS,"path");w.setAttribute("d",LOGO.w);w.setAttribute("fill",b);s.appendChild(w);
+  return s;
+}
+document.querySelectorAll("[data-logo]").forEach(el=>el.appendChild(logoSVG("var(--logo-a)","var(--logo-b)")));
+
+/* ---------- content data ---------- */
+const PHASES=[
+ {k:"plan",x0:20,x1:95,short:{en:"Plan",pt:"Planear"},name:{en:"Plan and dispatch",pt:"Planeamento e despacho"}},
+ {k:"gate",x0:95,x1:165,short:{en:"Gate",pt:"Porta"},name:{en:"At the gate",pt:"Na porta"}},
+ {k:"taxi",x0:165,x1:250,short:{en:"Taxi out",pt:"Rolagem"},name:{en:"Taxi out",pt:"Rolagem de saída"}},
+ {k:"tko",x0:250,x1:430,short:{en:"Take-off and climb",pt:"Descolagem e subida"},name:{en:"Take-off and climb",pt:"Descolagem e subida"}},
+ {k:"cru",x0:430,x1:700,short:{en:"Cruise",pt:"Cruzeiro"},name:{en:"Cruise",pt:"Cruzeiro"}},
+ {k:"des",x0:700,x1:900,short:{en:"Descent and approach",pt:"Descida e aproximação"},name:{en:"Descent and approach",pt:"Descida e aproximação"}},
+ {k:"lnd",x0:900,x1:1005,short:{en:"Landing",pt:"Aterragem"},name:{en:"Landing and taxi in",pt:"Aterragem e rolagem"}},
+ {k:"arr",x0:1005,x1:1080,short:{en:"Debrief",pt:"Análise"},name:{en:"Arrival and debrief",pt:"Chegada e análise"}}
+];
+const FAM={
+ load:{en:"Fuel loading",pt:"Carregamento de combustível"},
+ burn:{en:"Fuel burn",pt:"Consumo em voo"},
+ proc:{en:"Procedure use",pt:"Utilização de procedimentos"},
+ apu:{en:"APU and ground energy",pt:"APU e energia de terra"},
+ data:{en:"Data and emissions",pt:"Dados e emissões"}
+};
+const PROCS=[
+ {c:"P01",x:42,ph:"plan",f:"load",t:{en:"Plan fuel to need, extra only with a reason",pt:"Combustível pela necessidade, extra só com motivo"},a:{en:"Removes unexplained buffers and keeps the commander's discretion intact.",pt:"Elimina margens sem justificação e mantém intacta a decisão do comandante."}},
+ {c:"P02",x:72,ph:"plan",f:"load",t:{en:"Final fuel on actual zero-fuel weight",pt:"Combustível final com o peso zero combustível real"},a:{en:"Aligns the fuel figure with the real load, not the estimate.",pt:"Alinha o combustível com a carga real e não com a estimativa."}},
+ {c:"P03",x:128,ph:"gate",f:"apu",t:{en:"Ground power at the gate, APU by allowance",pt:"Energia de terra na porta, APU dentro do limite"},a:{en:"Uses ground power and air where available, with APU time inside the station allowance.",pt:"Usa energia e ar de terra quando disponíveis, com o tempo de APU dentro do limite da escala."}},
+ {c:"P04",x:208,ph:"taxi",f:"proc",t:{en:"Reduced-engine taxi out",pt:"Rolagem de saída com motores reduzidos"},a:{en:"Taxi out on fewer engines where the airport and the type allow it.",pt:"Rolagem de saída com menos motores quando o aeroporto e o tipo o permitem."}},
+ {c:"P05",x:292,ph:"tko",f:"proc",t:{en:"Reduced take-off flap",pt:"Flap de descolagem reduzido"},a:{en:"A lower-drag configuration when performance allows.",pt:"Configuração de menor arrasto quando a performance o permite."}},
+ {c:"P06",x:372,ph:"tko",f:"proc",t:{en:"Reduced acceleration altitude",pt:"Altitude de aceleração reduzida"},a:{en:"Clean up earlier where noise and obstacle rules allow.",pt:"Limpar a configuração mais cedo quando as regras de ruído e obstáculos o permitem."}},
+ {c:"P07",x:520,ph:"cru",f:"burn",t:{en:"Planned cost index and Mach",pt:"Cost index e Mach planeados"},a:{en:"Fly the speed the airline planned, not a habit speed.",pt:"Voar à velocidade que a companhia planeou, não por hábito."}},
+ {c:"P08",x:620,ph:"cru",f:"burn",t:{en:"Optimum level and direct routings",pt:"Nível óptimo e rotas directas"},a:{en:"Ask for the best level and shortcuts when ATC can give them.",pt:"Pedir o melhor nível e atalhos quando o ATC os pode dar."}},
+ {c:"P09",x:760,ph:"des",f:"burn",t:{en:"Idle continuous descent",pt:"Descida contínua em ralenti"},a:{en:"Descend without level-offs when ATC clears it.",pt:"Descer sem patamares quando o ATC o autoriza."}},
+ {c:"P10",x:850,ph:"des",f:"proc",t:{en:"Low-noise, low-drag approach",pt:"Aproximação de baixo ruído e baixo arrasto"},a:{en:"Configure for landing within the stabilised approach criteria, not earlier than needed.",pt:"Configurar para a aterragem dentro dos critérios de aproximação estabilizada, sem antecipar."}},
+ {c:"P11",x:912,ph:"lnd",f:"proc",t:{en:"Reduced landing flap",pt:"Flap de aterragem reduzido"},a:{en:"A lower flap setting when the runway and conditions allow.",pt:"Flap de aterragem reduzido quando a pista e as condições o permitem."}},
+ {c:"P12",x:942,ph:"lnd",f:"proc",t:{en:"Idle reverse",pt:"Reversores em ralenti"},a:{en:"Idle reverse thrust on suitable runways.",pt:"Reversores em ralenti em pistas adequadas."}},
+ {c:"P13",x:974,ph:"lnd",f:"proc",t:{en:"Reduced-engine taxi in",pt:"Rolagem de entrada com motores reduzidos"},a:{en:"Shut down engines early after cool-down, where safe.",pt:"Cortar motores mais cedo, após o arrefecimento, quando seguro."}},
+ {c:"P14",x:1028,ph:"arr",f:"apu",t:{en:"Ground power on arrival, APU off",pt:"Energia de terra à chegada, APU desligada"},a:{en:"Switch to ground power quickly at the arrival gate.",pt:"Passar rapidamente para energia de terra na porta de chegada."}},
+ {c:"P15",x:1060,ph:"arr",f:"data",t:{en:"Fuel report and post-flight card",pt:"Relatório de combustível e cartão pós-voo"},a:{en:"Closes the loop: a private card for the crew, clean data for the programme.",pt:"Fecha o ciclo: um cartão privado para a tripulação e dados limpos para o programa."}}
+];
+const SOURCES=[{en:"Operations control (OCC)",pt:"Controlo operacional (OCC)"},{en:"Flight plans (OFP)",pt:"Planos de voo (OFP)"},{en:"Flight data (QAR/DFDR)",pt:"Dados de voo (QAR/DFDR)"},{en:"Departure control (DCS)",pt:"Controlo de partidas (DCS)"},{en:"Technical log (ATLB)",pt:"Caderneta técnica (ATLB)"},{en:"ACARS",pt:"ACARS"},{en:"Electronic flight bag (EFB)",pt:"Electronic flight bag (EFB)"},{en:"Master data",pt:"Dados mestre"}];
+const OUTPUTS=[{en:"Seven role views",pt:"Sete vistas por função"},{en:"Pilot post-flight card",pt:"Cartão pós-voo do piloto"},{en:"CO₂ and MRV export",pt:"Exportação de CO₂ e MRV"},{en:"Monthly review pack",pt:"Pacote de revisão mensal"},{en:"Data quality console",pt:"Consola de qualidade de dados"},{en:"Approved change pack",pt:"Pacote de alterações aprovado"}];
+const VIEWS=[
+ {n:{en:"Executive",pt:"Executiva"},k:12,q:{en:"How much did we save this month, and where?",pt:"Quanto poupámos este mês, e onde?"}},
+ {n:{en:"Operations summary",pt:"Resumo operacional"},k:9,q:{en:"What changed since last month, and why?",pt:"O que mudou desde o mês passado, e porquê?"}},
+ {n:{en:"Dispatch",pt:"Despacho"},k:20,q:{en:"Is every extra kilo explained by a reason?",pt:"Cada quilo extra tem um motivo registado?"}},
+ {n:{en:"Flight operations",pt:"Operações de voo"},k:14,q:{en:"Are SOPs flown wherever they are eligible?",pt:"Os SOP são voados sempre que são elegíveis?"}},
+ {n:{en:"APU and ground",pt:"APU e terra"},k:14,q:{en:"Is APU use within each station's allowance?",pt:"O uso da APU está dentro do limite de cada escala?"}},
+ {n:{en:"Maintenance and engineering",pt:"Manutenção e engenharia"},k:16,q:{en:"Which tails burn more than they should?",pt:"Que aviões consomem mais do que deviam?"}},
+ {n:{en:"Weight and balance",pt:"Peso e centragem"},k:14,q:{en:"How accurate are our load sheets?",pt:"Qual é a exactidão das nossas folhas de carga?"}},
+ {n:{en:"Emissions",pt:"Emissões"},k:7,nw:1,q:{en:"What did each flight emit, and how much did we avoid?",pt:"Quanto emitiu cada voo, e quanto evitámos?"}}
+];
+const IC={
+ fuel:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>',
+ co2:'<path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 11 3.5 3.5 0 0 0 7 18z"/>',
+ iosa:'<path d="M8 4h8v3H8zM6 5.5H5v15h14v-15h-1"/><path d="M9 13.5l2 2 4-4.5"/>',
+ safe:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ crew:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/><path d="M8 6.5h8"/>',
+ apu:'<path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5"/>',
+ wt:'<path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z"/>',
+ eng:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M12 14v6M4 12h6M14 12h6"/>',
+ data:'<ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/>',
+ plane:'<path d="M3 14l7-2 3-8h2l-1 8 6 2v2l-6-1-1 5 2 1v1.5l-3.5-1-3.5 1V19l2-1-1-5-6 1z"/>',
+ board:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ cloud:'<rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/>'
+};
+const BEN=[
+ {i:"fuel",feat:1,tag:{en:"Fuel cost",pt:"Custo de combustível"},h:{en:"2 to 5% off the fuel bill",pt:"2 a 5% a menos na factura de combustível"},p:{en:"The range a well-run programme delivers (IATA FEMIG). Savings are counted only on validated flights, at your own fuel price.",pt:"O intervalo que um programa bem executado consegue (IATA FEMIG). As poupanças só contam em voos validados, ao seu próprio preço de combustível."}},
+ {i:"co2",tag:{en:"Emissions",pt:"Emissões"},h:{en:"CO₂ you can report",pt:"CO₂ que pode reportar"},p:{en:"3.16 t of CO₂ avoided for every tonne of fuel saved, per flight, with exports for EU ETS, UK ETS and CORSIA reporting teams.",pt:"3,16 t de CO₂ evitadas por cada tonelada de combustível poupada, voo a voo, com exportações para as equipas de reporte EU ETS, UK ETS e CORSIA."}},
+ {i:"iosa",tag:{en:"IOSA",pt:"IOSA"},h:{en:"Audit evidence as you fly",pt:"Evidência de auditoria à medida que voa"},p:{en:"Safety performance indicators, fuel policy evidence and management review records, generated every month instead of before every audit.",pt:"Indicadores de desempenho de segurança, evidência da política de combustível e registos de revisão pela gestão, gerados todos os meses e não só antes de cada auditoria."}},
+ {i:"safe",tag:{en:"Safety",pt:"Segurança"},h:{en:"Guardrails, not pressure",pt:"Salvaguardas, não pressão"},p:{en:"Landing fuel, diversions and delays are watched alongside savings. A saving that erodes a margin is never counted as a win.",pt:"O combustível à aterragem, os desvios e os atrasos são acompanhados a par das poupanças. Uma poupança que reduza uma margem nunca conta como ganho."}},
+ {i:"crew",tag:{en:"Crew engagement",pt:"Envolvimento das tripulações"},h:{en:"Pilots see their own flights",pt:"Os pilotos vêem os seus próprios voos"},p:{en:"A private post-flight card, no league tables. In a field study of 335 captains, fuel-efficient practices rose by nearly half once crews knew they were measured (NBER).",pt:"Um cartão pós-voo privado, sem rankings. Num estudo com 335 comandantes, as práticas eficientes subiram quase metade quando as tripulações souberam que eram medidas (NBER)."}},
+ {i:"apu",tag:{en:"Ground handling",pt:"Assistência em escala"},h:{en:"APU and ground power, by station",pt:"APU e energia de terra, por escala"},p:{en:"APU time against each station's allowance and the ground power actually delivered: facts for your handling contract reviews.",pt:"Tempo de APU face ao limite de cada escala e energia de terra efectivamente fornecida: factos para rever os contratos de assistência."}},
+ {i:"wt",tag:{en:"Weight and payload",pt:"Peso e carga paga"},h:{en:"Every kilo on board accounted for",pt:"Cada quilo a bordo justificado"},p:{en:"Load sheet accuracy, dry operating weight reviews and the share of revenue to non-revenue payload, by route.",pt:"Exactidão das folhas de carga, revisões do peso operacional em seco e a relação entre carga paga e não paga, por rota."}},
+ {i:"eng",tag:{en:"Engineering",pt:"Engenharia"},h:{en:"Degradation by tail",pt:"Degradação por avião"},p:{en:"Fuel burn drift by aircraft and engine, so washes and maintenance happen where they pay back.",pt:"Desvio de consumo por avião e motor, para que lavagens e manutenção se façam onde compensam."}},
+ {i:"data",tag:{en:"Data quality",pt:"Qualidade de dados"},h:{en:"One record per flight",pt:"Um registo por voo"},p:{en:"Eight sources joined and validated. Gaps and errors show up in a data quality console, not in the board pack.",pt:"Oito fontes cruzadas e validadas. Falhas e erros aparecem numa consola de qualidade de dados e não no relatório do conselho."}},
+ {i:"plane",tag:{en:"Fleet change",pt:"Renovação de frota"},h:{en:"New types and hubs, baselined fast",pt:"Novos tipos e hubs, com linha de base rápida"},p:{en:"New aircraft and new stations get a measured baseline in weeks, not after a year of guesswork.",pt:"Novos aviões e novas escalas ganham uma linha de base medida em semanas, e não após um ano de palpites."}},
+ {i:"board",tag:{en:"Governance",pt:"Governação"},h:{en:"One view for the board",pt:"Uma vista para o conselho"},p:{en:"Savings, compliance and risk in one monthly review, with an audit trail behind every figure.",pt:"Poupanças, conformidade e risco numa revisão mensal, com rasto de auditoria por trás de cada número."}},
+ {i:"cloud",tag:{en:"Platform",pt:"Plataforma"},h:{en:"Fits your systems",pt:"Adapta-se aos seus sistemas"},p:{en:"Platform neutral. Runs in your cloud or as a managed service, with role-based access and single sign-on.",pt:"Neutro quanto à plataforma. Corre na sua cloud ou como serviço gerido, com acesso por perfil e autenticação única."}}
+];
+const IOSA=[
+ {a:"ORG",n:{en:"Organisation and management system",pt:"Organização e sistema de gestão"},c:3,l:{en:"Safety performance indicators, management review, data and records, management of change",pt:"Indicadores de desempenho de segurança, revisão pela gestão, dados e registos, gestão da mudança"},o:{en:"KPIs with targets, monthly review packs, lineage behind every figure",pt:"KPIs com metas, pacotes de revisão mensal, rastreabilidade de cada número"}},
+ {a:"FLT",n:{en:"Flight operations",pt:"Operações de voo"},c:3,l:{en:"Fuel management, SOP adherence, training and feedback",pt:"Gestão de combustível, cumprimento de SOP, formação e retorno"},o:{en:"Procedure use on eligible flights, crew feedback loop",pt:"Utilização de procedimentos em voos elegíveis, ciclo de retorno às tripulações"}},
+ {a:"DSP",n:{en:"Operational control and dispatch",pt:"Controlo operacional e despacho"},c:3,l:{en:"Fuel planning to policy, reserves and alternates, flight monitoring, risk assessment at planning",pt:"Planeamento de combustível segundo a política, reservas e alternantes, acompanhamento de voo, avaliação de risco no planeamento"},o:{en:"Extra fuel with reason codes, plan against actual, reserve guardrails",pt:"Combustível extra com código de motivo, planeado face ao real, salvaguardas de reserva"}},
+ {a:"MNT",n:{en:"Maintenance",pt:"Manutenção"},c:2,l:{en:"Maintenance records, flight recorders",pt:"Registos de manutenção, registadores de voo"},o:{en:"Degradation by tail, use of recorder data",pt:"Degradação por avião, utilização dos dados dos registadores"}},
+ {a:"GRH",n:{en:"Ground handling",pt:"Assistência em escala"},c:2,l:{en:"Load control, loading, fuelling, ground equipment",pt:"Controlo de carga, carregamento, abastecimento, equipamento de terra"},o:{en:"Load sheet accuracy, uplift records, ground power availability",pt:"Exactidão das folhas de carga, registos de abastecimento, disponibilidade de energia de terra"}},
+ {a:"CAB",n:{en:"Cabin operations",pt:"Operações de cabine"},c:1,l:{en:"Cabin load items only",pt:"Apenas itens de carga de cabine"},o:{en:"Catering and water weight",pt:"Peso de catering e água"}},
+ {a:"CGO · SEC",n:{en:"Cargo, security",pt:"Carga, security"},c:0,l:{en:"Not in scope",pt:"Fora do âmbito"},o:{en:"",pt:""}}
+];
+const COV=[{en:"Not in scope",pt:"Fora do âmbito"},{en:"Indirect",pt:"Indirecta"},{en:"Supporting",pt:"De apoio"},{en:"Strong",pt:"Forte"}];
+const TL=[
+ {w:{en:"Weeks 1 to 4",pt:"Semanas 1 a 4"},h:{en:"Baseline",pt:"Linha de base"},p:{en:"Evidence snapshot and gap list for fuel and flight operations.",pt:"Retrato da evidência e lista de lacunas em combustível e operações de voo."}},
+ {w:{en:"Weeks 5 to 8",pt:"Semanas 5 a 8"},h:{en:"Find and fix",pt:"Encontrar e corrigir"},p:{en:"Fuel policy, reason codes and data gaps closed with your teams.",pt:"Política de combustível, códigos de motivo e lacunas de dados resolvidos com as suas equipas."}},
+ {w:{en:"Weeks 9 to 12",pt:"Semanas 9 a 12"},h:{en:"Prove",pt:"Provar"},p:{en:"First monthly review pack with trends, targets and actions.",pt:"Primeiro pacote de revisão mensal com tendências, metas e acções."}},
+ {w:{en:"Month 4 on",pt:"A partir do mês 4"},h:{en:"Sustain",pt:"Manter"},p:{en:"Continuous evidence through the audit cycle and beyond.",pt:"Evidência contínua ao longo do ciclo de auditoria e depois dele."}}
+];
+const STEPS=[
+ {h:{en:"Fuel and IOSA Evidence Snapshot",pt:"Fuel and IOSA Evidence Snapshot"},d:{en:"4 weeks",pt:"4 semanas"},p:{en:"Three months of your flight data. Kilos at stake by area, and the evidence gaps an auditor would find.",pt:"Três meses dos seus dados de voo. Os quilos em jogo por área e as lacunas de evidência que um auditor encontraria."}},
+ {h:{en:"90-day pilot",pt:"Piloto de 90 dias"},d:{en:"One fleet, one base",pt:"Uma frota, uma base"},p:{en:"Procedures adopted, role views live, monthly reviews running. Savings measured against your own baseline.",pt:"Procedimentos adoptados, vistas por função activas, revisões mensais em curso. Poupanças medidas face à sua própria linha de base."}},
+ {h:{en:"Fleet rollout",pt:"Alargamento à frota"},d:{en:"Months 4 to 12",pt:"Meses 4 a 12"},p:{en:"All fleets and stations, integration with your systems, training for crews and dispatch.",pt:"Todas as frotas e escalas, integração com os seus sistemas, formação de tripulações e despacho."}},
+ {h:{en:"Sustain",pt:"Manter"},d:{en:"Ongoing",pt:"Contínuo"},p:{en:"Monthly reviews, targets reset each year, audit-ready evidence and an optional peer benchmark.",pt:"Revisões mensais, metas revistas todos os anos, evidência pronta para auditoria e uma comparação opcional com pares."}}
+];
+const PLATFORM=[{en:"Your cloud or ours",pt:"Na sua cloud ou na nossa"},{en:"Connects to the systems you already have",pt:"Liga-se aos sistemas que já tem"},{en:"Role-based access and single sign-on",pt:"Acesso por perfil e autenticação única"},{en:"Crew data private by default",pt:"Dados das tripulações privados por omissão"},{en:"English and Portuguese",pt:"Inglês e português"}];
+const PARTNER=[
+ {h:{en:"Licensed method and assets",pt:"Método e activos licenciados"},p:{en:"KPI library, procedures, pilot manual, data model and reference pipeline.",pt:"Biblioteca de KPIs, procedimentos, manual do piloto, modelo de dados e pipeline de referência."}},
+ {h:{en:"Co-delivery",pt:"Co-execução"},p:{en:"Joint teams on the first airlines, with Wingz specialists alongside yours.",pt:"Equipas conjuntas nas primeiras companhias, com especialistas Wingz ao lado dos seus."}},
+ {h:{en:"Knowledge transfer",pt:"Transferência de conhecimento"},p:{en:"Training and certification for your consultants and engineers.",pt:"Formação e certificação para os seus consultores e engenheiros."}},
+ {h:{en:"Commercial models",pt:"Modelos comerciais"},p:{en:"Licence, co-delivery or exclusive arrangements, discussed case by case.",pt:"Licença, co-execução ou acordos de exclusividade, discutidos caso a caso."}}
+];
+const KEEP=[{en:"99 KPI definitions, formulas and targets",pt:"99 definições de KPI, fórmulas e metas"},{en:"Eligibility gates and gains per aircraft type",pt:"Condições de elegibilidade e ganhos por tipo de avião"},{en:"Savings attribution rules",pt:"Regras de atribuição de poupanças"},{en:"Data model and integration specifications",pt:"Modelo de dados e especificações de integração"},{en:"The 2014 to 2016 validation record",pt:"O historial de validação de 2014 a 2016"}];
+const FAQ=[
+ {q:{en:"Does OpsKPI tell pilots how to fly?",pt:"O OpsKPI diz aos pilotos como voar?"},a:{en:"No. Your airline decides which procedures to adopt, after its own safety risk assessment, and the commander keeps final authority on every flight. OpsKPI measures, explains and feeds back.",pt:"Não. A sua companhia decide que procedimentos adopta, após a sua própria avaliação de risco de segurança, e o comandante mantém a autoridade final em cada voo. O OpsKPI mede, explica e dá retorno."}},
+ {q:{en:"Will crew data be used to rank or discipline pilots?",pt:"Os dados das tripulações servem para classificar ou punir pilotos?"},a:{en:"No. Crew-level results are private by default and go only to the crew concerned. Management sees fleets, routes and stations. There are no league tables, because pressure on fuel figures is a safety risk.",pt:"Não. Os resultados individuais são privados por omissão e só chegam à tripulação em causa. A gestão vê frotas, rotas e escalas. Não há rankings, porque a pressão sobre os números de combustível é um risco de segurança."}},
+ {q:{en:"Does it replace our flight data monitoring or our SMS?",pt:"Substitui a nossa monitorização de dados de voo ou o nosso SMS?"},a:{en:"No. OpsKPI uses flight data alongside plans, load sheets and fuel records, and its outputs feed your SMS, management review and audits. Your FDM programme and SMS stay as they are.",pt:"Não. O OpsKPI usa os dados de voo a par dos planos, folhas de carga e registos de combustível, e os seus resultados alimentam o SMS, a revisão pela gestão e as auditorias. O seu programa FDM e o SMS mantêm-se."}},
+ {q:{en:"What data do you need, and how long does it take?",pt:"De que dados precisam, e quanto tempo demora?"},a:{en:"Data your systems already produce: operations control, flight plans, flight data, departure control, technical log, ACARS, EFB and master data. The Snapshot takes four weeks on three months of history. The pilot runs for 90 days.",pt:"Dados que os seus sistemas já produzem: controlo operacional, planos de voo, dados de voo, controlo de partidas, caderneta técnica, ACARS, EFB e dados mestre. O Snapshot demora quatro semanas sobre três meses de histórico. O piloto dura 90 dias."}},
+ {q:{en:"Does it help with EU ETS, UK ETS and CORSIA?",pt:"Ajuda no EU ETS, UK ETS e CORSIA?"},a:{en:"OpsKPI calculates CO₂ per flight and exports emissions data in a layout your monitoring and reporting team can use. Your verifier and the scheme rules decide what is reportable.",pt:"O OpsKPI calcula o CO₂ por voo e exporta os dados de emissões num formato que a sua equipa de monitorização e reporte pode usar. O seu verificador e as regras de cada regime decidem o que é reportável."}},
+ {q:{en:"Where does it run?",pt:"Onde corre?"},a:{en:"OpsKPI is platform neutral. It can run in your own cloud or data centre, or as a managed service. Access is role-based with single sign-on.",pt:"O OpsKPI é neutro quanto à plataforma. Pode correr na sua cloud ou centro de dados, ou como serviço gerido. O acesso é por perfil, com autenticação única."}},
+ {q:{en:"Is IATA involved today?",pt:"A IATA está envolvida hoje?"},a:{en:"OpsKPI was designed and validated with IATA between 2014 and 2016 and follows the four phases of the IATA fuel efficiency programme. IATA is not a party to today's offer and does not endorse it.",pt:"O OpsKPI foi concebido e validado com a IATA entre 2014 e 2016 e segue as quatro fases do programa de eficiência de combustível da IATA. A IATA não é parte da oferta actual nem a endossa."}},
+ {q:{en:"Can a consulting firm deliver OpsKPI?",pt:"Uma consultora pode implementar o OpsKPI?"},a:{en:"Yes, as a licensed partner, with co-delivery and knowledge transfer from Wingz.",pt:"Sim, como parceiro licenciado, com co-execução e transferência de conhecimento da Wingz."}}
+];
+
+/* ---------- flight profile drawing ---------- */
+const GY=196, CY=54;
+function yAt(x){
+  if(x<=250) return GY;
+  if(x<=430) return GY-(x-250)/(180)*(GY-CY);
+  if(x<=700) return CY;
+  if(x<=900) return CY+(x-700)/200*(GY-CY);
+  return GY;
+}
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function profile(opts){
+  const s=el("svg",{viewBox:"0 0 1100 250",role:opts.interactive?"group":"img"});
+  if(!opts.interactive) s.setAttribute("aria-label","Flight profile");
+  const pts=[[20,GY],[250,GY],[430,CY],[700,CY],[900,GY],[1080,GY]];
+  if(opts.interactive){
+    PHASES.forEach((p,i)=>{
+      const g=el("g",{class:"ph-hit","data-ph":p.k,tabindex:"0",role:"button","aria-pressed":"false"},s);
+      el("rect",{x:p.x0,y:10,width:p.x1-p.x0,height:236,rx:3},g);
+      g.addEventListener("click",()=>setFilter(state.filter===p.k?"all":p.k));
+      g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setFilter(state.filter===p.k?"all":p.k);}});
+    });
+  }
+  PHASES.slice(1).forEach(p=>el("line",{x1:p.x0,x2:p.x0,y1:24,y2:212,stroke:opts.faint,"stroke-width":1,"stroke-dasharray":"2 5"},s));
+  const d=pts.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join(" ");
+  const off=[-8,0,8];
+  off.forEach((o,i)=>{
+    const dd=pts.map((p,j)=>(j?"L":"M")+p[0]+" "+(p[1]+o)).join(" ");
+    el("path",{d:dd,fill:"none",stroke:opts.stripes[i],"stroke-width":opts.w||3.2,"stroke-linecap":"round","stroke-linejoin":"round"},s);
+  });
+  PROCS.forEach((p,i)=>{
+    const y=yAt(p.x);
+    el("circle",{cx:p.x,cy:y,r:5.5,fill:opts.dotFill,stroke:opts.dotStroke,"stroke-width":2},s);
+    const up=(i%2===0)?-22:-36;
+    const t=el("text",{x:p.x,y:y+up,"text-anchor":"middle","font-size":12.5,"font-weight":800,fill:opts.label,"font-family":"inherit","letter-spacing":".04em"},s);
+    t.textContent=p.c;
+    el("line",{x1:p.x,x2:p.x,y1:y+up+4,y2:y-7,stroke:opts.faint,"stroke-width":1},s);
+  });
+  PHASES.forEach(p=>{
+    const t=el("text",{x:(p.x0+p.x1)/2,y:236,"text-anchor":"middle","font-size":11.5,"font-weight":700,fill:opts.label,"font-family":"inherit","letter-spacing":".08em","class":"ph-lbl","data-k":p.k},s);
+    t.textContent=tx(p.short).toUpperCase();
+  });
+  if(opts.anim){
+    const c=el("circle",{r:7,fill:opts.plane,class:"anim"},s);
+    const m=el("animateMotion",{dur:"14s",repeatCount:"indefinite",path:d,rotate:"auto"},c);
+    const halo=el("circle",{r:15,fill:"none",stroke:opts.plane,"stroke-width":1.5,opacity:.6,class:"anim"},s);
+    el("animateMotion",{dur:"14s",repeatCount:"indefinite",path:d},halo);
+  }
+  return s;
+}
+function drawProfiles(){
+  const hp=$("#hero-profile");hp.innerHTML="";
+  hp.appendChild(profile({stripes:["rgba(255,255,255,.55)","#FFFFFF","rgba(255,255,255,.55)"],label:"#FFFFFF",faint:"rgba(255,255,255,.45)",dotFill:"var(--hero-bg)",dotStroke:"#FFFFFF",plane:"#FFFFFF",anim:true}));
+  const gp=$("#gtg-profile");gp.innerHTML="";
+  gp.appendChild(profile({interactive:true,stripes:["#8A8A8D","#00AEEF","#8A8A8D"],label:"var(--ink)",faint:"var(--line)",dotFill:"var(--panel)",dotStroke:"#00AEEF",w:3}));
+  syncPhaseHits();
+}
+
+/* ---------- procedures ---------- */
+const state={filter:"all",scenario:"normal",lang:"en"};
+function setFilter(k){state.filter=k;renderFilters();renderProcs();syncPhaseHits();}
+function syncPhaseHits(){document.querySelectorAll(".ph-hit").forEach(g=>{const on=g.dataset.ph===state.filter;g.classList.toggle("on",on);g.setAttribute("aria-pressed",on?"true":"false");g.setAttribute("aria-label",tx(PHASES.find(p=>p.k===g.dataset.ph).name));});}
+function renderFilters(){
+  const f=$("#filters");f.innerHTML="";
+  const all=document.createElement("button");all.type="button";all.textContent=L==="pt"?"Todas as fases":"All phases";all.setAttribute("aria-pressed",state.filter==="all");all.onclick=()=>setFilter("all");f.appendChild(all);
+  PHASES.forEach(p=>{const b=document.createElement("button");b.type="button";b.textContent=tx(p.name);b.setAttribute("aria-pressed",state.filter===p.k);b.onclick=()=>setFilter(p.k);f.appendChild(b);});
+}
+function renderProcs(){
+  const c=$("#procs");c.innerHTML="";
+  PROCS.filter(p=>state.filter==="all"||p.ph===state.filter).forEach(p=>{
+    const d=document.createElement("article");d.className="proc";
+    d.innerHTML=`<div class="pn"><span class="code">${p.c}</span><span class="ph">${tx(PHASES.find(x=>x.k===p.ph).name)}</span></div><h3>${tx(p.t)}</h3><p>${tx(p.a)}</p><span class="fam">${tx(FAM[p.f])}</span>`;
+    c.appendChild(d);
+  });
+  const v=document.createElement("div");v.className="vault";
+  v.innerHTML=`<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 11V8a6 6 0 0 1 12 0v3M5 11h16v13H5zM13 16v4" fill="none" stroke="currentColor" stroke-width="2"/></svg><p>${L==="pt"?PT.vault:EN_VAULT}</p>`;
+  c.appendChild(v);
+}
+
+/* ---------- lists ---------- */
+function renderLists(){
+  $("#sources").innerHTML=SOURCES.map(s=>`<span class="chip">${tx(s)}</span>`).join("");
+  $("#outputs").innerHTML=OUTPUTS.map(s=>`<span class="chip out">${tx(s)}</span>`).join("");
+  $("#views").innerHTML=VIEWS.map(v=>`<div class="view ${v.nw?"new":""}"><div class="top-row"><h3 style="font-size:17px">${tx(v.n)}</h3><span class="k num">${v.nw?`<b>${L==="pt"?"Nova":"New"}</b> · `:""}${v.k} KPIs</span></div><q>${tx(v.q)}</q></div>`).join("");
+  $("#ben").innerHTML=BEN.map(b=>`<div class="${b.feat?"feat":""}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[b.i]}</svg><span class="tag">${tx(b.tag)}</span><h3>${tx(b.h)}</h3><p>${tx(b.p)}</p></div>`).join("");
+  $("#iosa-rows").innerHTML=IOSA.map(r=>`<tr class="${r.c?"":"oos"}"><td class="area"><b>${r.a}</b><span>${tx(r.n)}</span></td><td><span class="cov"><span class="dots">${[1,2,3].map(i=>`<i class="${i<=r.c?"f":""}"></i>`).join("")}</span>${tx(COV[r.c])}</span></td><td>${tx(r.l)}</td><td>${tx(r.o)}</td></tr>`).join("");
+  $("#timeline").innerHTML=TL.map(t=>`<div><div class="w">${tx(t.w)}</div><h3>${tx(t.h)}</h3><p>${tx(t.p)}</p></div>`).join("");
+  $("#steps").innerHTML=STEPS.map((s,i)=>`<div class="step ${i===0?"first":""}"><div class="n">0${i+1}</div><h3>${tx(s.h)}</h3><div class="d">${tx(s.d)}</div><p>${tx(s.p)}</p></div>`).join("");
+  $("#platform").innerHTML=PLATFORM.map(p=>`<span>${tx(p)}</span>`).join("");
+  const chk='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 14 7 3M7 14 12 3M12 14 17 3"/></svg>';
+  $("#pa-list").innerHTML=PARTNER.map(p=>`<li>${chk}<div><b>${tx(p.h)}</b><span>${tx(p.p)}</span></div></li>`).join("");
+  const lock='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v8H3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  $("#kp-list").innerHTML=KEEP.map(k=>`<li>${lock}<span>${tx(k)}</span></li>`).join("");
+  const open=[...document.querySelectorAll("#faq-list details")].map(d=>d.open);
+  $("#faq-list").innerHTML=FAQ.map((f,i)=>`<details ${open[i]?"open":""}><summary>${tx(f.q)}</summary><p>${tx(f.a)}</p></details>`).join("");
+}
+
+/* ---------- simulator 1: fuel at stake ---------- */
+const FMIN=10000,FMAX=2000000;
+const calc={fuel:150000,price:1220};
+const toPos=v=>Math.round(1000*Math.log(v/FMIN)/Math.log(FMAX/FMIN));
+const fromPos=p=>FMIN*Math.pow(FMAX/FMIN,p/1000);
+function roundFuel(v){return v<100000?Math.round(v/500)*500:Math.round(v/1000)*1000;}
+function renderCalc(){
+  $("#fuel-r").value=toPos(calc.fuel);$("#fuel-n").value=calc.fuel;
+  $("#price-r").value=calc.price;$("#price-n").value=calc.price;
+  [0.02,0.035,0.05].forEach((r,i)=>{
+    const t=calc.fuel*r, v=t*calc.price, c=t*3.16;
+    $("#r"+(i+1)+"-usd").textContent=usd(v);
+    $("#r"+(i+1)+"-t").textContent=(L==="pt"?"por ano · ":"a year · ")+nf(t)+(L==="pt"?" t de combustível":" t of fuel");
+    $("#r"+(i+1)+"-c").textContent=nf(c)+(L==="pt"?" t de CO₂":" t of CO₂");
+  });
+  drawBand();
+}
+function drawBand(){
+  const bill=calc.fuel*calc.price;
+  const W=640,H=120,x0=20,x1=620,sc=v=>x0+(v/6)*(x1-x0);
+  const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":(L==="pt"?"Intervalo de poupança de 2 a 5% da factura de combustível":"Savings range of 2 to 5% of the fuel bill")});
+  const t0=el("text",{x:x0,y:16,"font-size":13,"font-weight":800,fill:"var(--ink)"},s);
+  t0.textContent=(L==="pt"?"Factura anual de combustível: ":"Annual fuel bill: ")+usd(bill);
+  el("rect",{x:x0,y:40,width:x1-x0,height:22,fill:"var(--bg-alt)",stroke:"var(--line)"},s);
+  el("rect",{x:sc(2),y:40,width:sc(5)-sc(2),height:22,fill:"#00AEEF"},s);
+  el("line",{x1:sc(3.5),x2:sc(3.5),y1:34,y2:68,stroke:"var(--ink)","stroke-width":2},s);
+  for(let i=0;i<=6;i++){
+    el("line",{x1:sc(i),x2:sc(i),y1:62,y2:68,stroke:"var(--ink-2)","stroke-width":1},s);
+    const tt=el("text",{x:sc(i),y:82,"text-anchor":"middle","font-size":11.5,fill:"var(--ink-2)","font-weight":700},s);tt.textContent=i+"%";
+  }
+  [[2,"start"],[5,"end"]].forEach(([p,a])=>{const tt=el("text",{x:sc(p)+(a==="start"?0:0),y:104,"text-anchor":p===2?"start":"end","font-size":12.5,"font-weight":800,fill:"var(--ink)"},s);tt.textContent=usd(bill*p/100);});
+  const tm=el("text",{x:sc(3.5),y:30,"text-anchor":"middle","font-size":11.5,"font-weight":800,fill:"var(--ink)"},s);tm.textContent="IATA FEMIG: 2 "+(L==="pt"?"a":"to")+" 5%";
+  const b=$("#band-chart");b.innerHTML="";b.appendChild(s);
+}
+function estimate(){
+  const nb=+$("#nb").value||0,wb=+$("#wb").value||0,nbh=+$("#nbh").value||0,wbh=+$("#wbh").value||0;
+  return roundFuel(nb*nbh*365*2.5+wb*wbh*365*6);
+}
+function renderEst(){ $("#est-v").textContent=nf(estimate())+(L==="pt"?" t por ano":" t a year"); }
+function bindCalc(){
+  $("#fuel-r").addEventListener("input",e=>{calc.fuel=roundFuel(fromPos(+e.target.value));renderCalc();});
+  $("#fuel-n").addEventListener("change",e=>{const v=Math.min(5000000,Math.max(5000,+e.target.value||calc.fuel));calc.fuel=v;renderCalc();});
+  $("#price-r").addEventListener("input",e=>{calc.price=+e.target.value;renderCalc();});
+  $("#price-n").addEventListener("change",e=>{const v=Math.min(4000,Math.max(300,+e.target.value||calc.price));calc.price=v;renderCalc();});
+  ["nb","wb","nbh","wbh"].forEach(id=>$("#"+id).addEventListener("input",renderEst));
+  $("#est-use").addEventListener("click",()=>{const v=estimate();if(v>0){calc.fuel=Math.min(5000000,Math.max(5000,v));renderCalc();}});
+}
+
+/* ---------- simulator 2: two crews ---------- */
+const RACE_PH=["gate","taxi","tko","cru","des","lnd","arr"];
+const RACE_T=[.08,.07,.15,.40,.15,.08,.07];
+const SC={
+ normal:{a:[90,140,1250,3300,480,180,40],b:[45,95,1190,3140,435,156,30],bars:{plan:140,gate:45,taxi:45,tko:20,cru:60,des:45,lnd:24,arr:10},elig:13,
+  desc:{en:"Same aircraft, same route, same weather. Crew A flies the way it always has. Crew B flies the OpsKPI procedures where they are eligible, and gets a private post-flight card the next morning.",pt:"Mesmo avião, mesma rota, mesmo tempo. A tripulação A voa como sempre voou. A tripulação B voa os procedimentos OpsKPI onde são elegíveis e recebe um cartão pós-voo privado na manhã seguinte."},
+  guard:[{en:"Landing fuel above final reserve plus alternate: both crews",pt:"Combustível à aterragem acima da reserva final mais alternante: ambas as tripulações"},{en:"No diversion",pt:"Sem desvio"},{en:"No arrival delay",pt:"Sem atraso à chegada"},{en:"Crew result private",pt:"Resultado da tripulação privado"}]},
+ storm:{a:[95,150,1270,3370,510,175,40],b:[95,150,1240,3288,510,175,40],bars:{plan:90,gate:0,taxi:0,tko:0,cru:22,des:0,lnd:0,arr:0},elig:4,
+  desc:{en:"Storms en route, a wet runway and no ground power at either end. Most procedures are not eligible today, so Crew B does not fly them and nobody is penalised. The saving shrinks to the fuel loading discipline that still applies. Safety first, by design.",pt:"Trovoadas em rota, pista molhada e sem energia de terra em nenhum dos extremos. A maioria dos procedimentos não é elegível hoje, por isso a tripulação B não os voa e ninguém é penalizado. A poupança fica reduzida à disciplina de carregamento de combustível que ainda se aplica. A segurança primeiro, por concepção."},
+  guard:[{en:"Landing fuel above final reserve plus alternate: both crews",pt:"Combustível à aterragem acima da reserva final mais alternante: ambas as tripulações"},{en:"No diversion",pt:"Sem desvio"},{en:"11 procedures not eligible, not counted",pt:"11 procedimentos não elegíveis, não contados"},{en:"Crew result private",pt:"Resultado da tripulação privado"}]}
+};
+const sum=a=>a.reduce((x,y)=>x+y,0);
+let raf=null;
+function raceAt(p){ // p in 0..1
+  const s=SC[state.scenario],A=sum(s.a);
+  let acc=0,ia=0,ib=0,cur=RACE_PH[RACE_PH.length-1];
+  for(let i=0;i<RACE_PH.length;i++){
+    const t0=acc,t1=acc+RACE_T[i];acc=t1;
+    const f=Math.max(0,Math.min(1,(p-t0)/(t1-t0)));
+    ia+=s.a[i]*f;ib+=s.b[i]*f;
+    if(p>=t0&&p<t1) cur=RACE_PH[i];
+  }
+  $("#fill-a").style.width=(ia/A*100)+"%";
+  $("#fill-b").style.width=(ib/A*100)+"%";
+  $("#kg-a").textContent=nf(ia)+" kg";
+  $("#kg-b").textContent=nf(ib)+" kg";
+  const ph=PHASES.find(x=>x.k===cur);
+  $("#ticks").innerHTML=`<span style="text-align:left">${p>=1?(L==="pt"?"Voo concluído, porta de chegada":"Flight complete, arrival gate"):(L==="pt"?"Fase actual: ":"Now flying: ")+tx(ph.name)}</span>`;
+}
+function renderRace(){
+  const s=SC[state.scenario],A=sum(s.a),B=sum(s.b),d=A-B;
+  ["a","b"].forEach(k=>{$("#seams-"+k).innerHTML=s[k].map(v=>`<i style="flex:${v}"></i>`).join("")+`<i style="flex:${A-sum(s[k])};border:0"></i>`;});
+  $("#sv-kg").textContent=nf(d)+" kg";
+  $("#sv-pc").textContent=nf(d/A*100,1)+"%";
+  $("#sv-co2").textContent=nf(d*3.16/1000,2)+" t";
+  $("#sv-elig").textContent=s.elig+(L==="pt"?" de 15":" of 15");
+  $("#sc-desc").textContent=tx(s.desc);
+  const mx=140;
+  $("#bars").innerHTML=PHASES.map(p=>{const v=s.bars[p.k];return `<div class="bar-row num"><span>${tx(p.name)}</span><div><div class="b ${v?"":"zero"}" style="width:${v/mx*100}%"></div></div><span class="v">${v?nf(v)+" kg":"0"}</span></div>`;}).join("");
+  $("#guard").innerHTML=s.guard.map(g=>`<span>${tx(g)}</span>`).join("");
+  raceAt(1);
+}
+function fly(){
+  cancelAnimationFrame(raf);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){raceAt(1);return;}
+  const T=6000,t0=performance.now();
+  const step=now=>{const p=Math.min(1,(now-t0)/T);raceAt(p);if(p<1)raf=requestAnimationFrame(step);};
+  raf=requestAnimationFrame(step);
+}
+function setScenario(k){state.scenario=k;$("#sc-normal").setAttribute("aria-pressed",k==="normal");$("#sc-storm").setAttribute("aria-pressed",k==="storm");renderRace();fly();}
+
+/* ---------- simulator 3: executive mock ---------- */
+function gauge(val,label){
+  const r=46,cx=60,cy=58,a0=Math.PI,a1=Math.PI*(1-val/100);
+  const P=a=>[cx+r*Math.cos(a),cy-r*Math.sin(a)];
+  const [sx,sy]=P(a0),[ex,ey]=P(0),[vx,vy]=P(a1);
+  return `<div><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M${sx} ${sy} A${r} ${r} 0 0 1 ${ex} ${ey}" fill="none" stroke="var(--line)" stroke-width="10"/><path d="M${sx} ${sy} A${r} ${r} 0 0 1 ${vx.toFixed(2)} ${vy.toFixed(2)}" fill="none" stroke="#00AEEF" stroke-width="10"/><text x="60" y="58" text-anchor="middle" font-size="17" font-weight="900" fill="var(--ink)">${nf(val,1)}%</text></svg><div class="g-l">${label}</div></div>`;
+}
+function renderDash(){
+  $("#gauges").innerHTML=gauge(72.9,L==="pt"?"Combustível à aterragem na meta":"Landing fuel on target")+gauge(66.6,L==="pt"?"Procedimentos voados quando elegíveis":"Procedures flown when eligible")+gauge(81.0,L==="pt"?"APU dentro do limite da escala":"APU within station allowance");
+  const v=[120,180,240,290,330,360,380,400,420,440,452];
+  const mEN=["J","F","M","A","M","J","J","A","S","O","N"];
+  const W=420,H=150,bw=26,gap=(W-40-bw*11)/10,mx=500;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L==="pt"?"Combustível poupado por mês":"Fuel saved by month"}">`;
+  [0,250,500].forEach(g=>{const y=120-g/mx*100;s+=`<line x1="30" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="24" y="${y+4}" text-anchor="end" font-size="10" fill="var(--ink-2)">${g}</text>`;});
+  v.forEach((x,i)=>{const h=x/mx*100,X=34+i*(bw+gap);s+=`<rect x="${X}" y="${120-h}" width="${bw}" height="${h}" fill="${i===10?"#00AEEF":"#8A8A8D"}"/><text x="${X+bw/2}" y="136" text-anchor="middle" font-size="10" fill="var(--ink-2)">${mEN[i]}</text>`;});
+  s+=`<text x="${34+10*(bw+gap)+bw/2}" y="${120-452/mx*100-5}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--ink)">452</text></svg>`;
+  $("#months").innerHTML=s;
+  const rows=n=>Array.from({length:n},(_,i)=>`<div style="display:flex;gap:8px;align-items:center;margin:7px 0"><span style="width:${40+(i*37)%50}px;height:9px;background:var(--line);border-radius:2px"></span><span style="flex:1;height:9px;background:linear-gradient(90deg,#00AEEF ${30+(i*23)%60}%,var(--bg-alt) 0)"></span></div>`).join("");
+  $("#blur1").innerHTML=rows(6);$("#blur2").innerHTML=rows(6);
+}
+
+/* ---------- tabs ---------- */
+function bindTabs(){
+  const tabs=[...document.querySelectorAll('[role="tab"]')];
+  let flown=false;
+  const sel=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;$("#"+x.getAttribute("aria-controls")).hidden=!on;});if(t.id==="tab-2"&&!flown){flown=true;fly();}};
+  tabs.forEach((t,i)=>{t.addEventListener("click",()=>sel(t));t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=tabs[(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length];n.focus();sel(n);}});});
+}
+
+/* ---------- language ---------- */
+function applyLang(lang){
+  L=lang;document.documentElement.lang=lang==="pt"?"pt-AO":"en";
+  document.querySelectorAll("[data-i18n]").forEach(e=>{const k=e.dataset.i18n;e.innerHTML=(L==="pt"&&PT[k]!=null)?PT[k]:EN[k];});
+  $("#lang-en").setAttribute("aria-pressed",L==="en");$("#lang-pt").setAttribute("aria-pressed",L==="pt");
+  $("#mailto").href="mailto:nuno.esculcas@outlook.com?subject="+encodeURIComponent(L==="pt"?"Pedido de apresentação OpsKPI":"OpsKPI briefing request");
+  drawProfiles();renderFilters();renderProcs();renderLists();renderCalc();renderEst();renderRace();renderDash();
+  try{localStorage.setItem("opskpi-lang",L);}catch(e){}
+}
+$("#lang-en").addEventListener("click",()=>applyLang("en"));
+$("#lang-pt").addEventListener("click",()=>applyLang("pt"));
+
+/* ---------- nav, copy ---------- */
+document.querySelectorAll("a[data-nav]").forEach(a=>a.addEventListener("click",e=>{
+  const id=a.getAttribute("href").slice(1);const t=document.getElementById(id);if(!t)return;
+  e.preventDefault();t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+}));
+$("#copy").addEventListener("click",()=>{
+  const b=$("#copy"),txt=$("#mail").textContent;
+  const done=()=>{b.textContent=L==="pt"?"Copiado":"Copied";setTimeout(()=>{b.textContent=L==="pt"?"Copiar":"Copy";},1800);};
+  try{navigator.clipboard.writeText(txt).then(done,()=>{selectMail();});}catch(e){selectMail();}
+});
+function selectMail(){const r=document.createRange();r.selectNodeContents($("#mail"));const s=getSelection();s.removeAllRanges();s.addRange(r);}
+$("#sc-normal").addEventListener("click",()=>setScenario("normal"));
+$("#sc-storm").addEventListener("click",()=>setScenario("storm"));
+$("#fly").addEventListener("click",fly);
+
+/* ---------- film: shown only when OpsKPI_Film.mp4 sits beside the page ---------- */
+(function(){const v=$("#film-video");if(!v)return;const sec=$("#film");const hide=()=>{sec.hidden=true;};v.addEventListener("error",hide);if(v.error)hide();})();
+
+/* ---------- boot ---------- */
+bindCalc();bindTabs();
+let start="en";
+try{const s=localStorage.getItem("opskpi-lang");if(s==="pt"||s==="en")start=s;else if((navigator.language||"").toLowerCase().startsWith("pt"))start="pt";}catch(e){if((navigator.language||"").toLowerCase().startsWith("pt"))start="pt";}
+const h=(location.hash||"").slice(1).toLowerCase();
+if(h==="pt"||h==="en") start=h;
+applyLang(start);
+window.addEventListener("hashchange",()=>{const k=(location.hash||"").slice(1).toLowerCase();if(k==="pt"||k==="en")applyLang(k);});
+})();
+
+</script>
+
+</body>
+</html>
