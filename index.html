@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -66,6 +66,11 @@ a{color:inherit}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex-shrink:0}
 .lang button{all:unset;cursor:pointer;font-size:12px;font-weight:800;letter-spacing:.12em;padding:6px 11px;color:var(--ink-2)}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.theme{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex-shrink:0}
+.theme button{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:34px;height:28px;color:var(--ink-2)}
+.theme button svg{width:16px;height:16px}
+.theme button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.theme button:focus-visible,.lang button:focus-visible{outline:3px solid var(--cyan);outline-offset:-3px}
 .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:800;font-size:15px;letter-spacing:.02em;padding:13px 22px;border-radius:999px;text-decoration:none;cursor:pointer;border:2px solid transparent;line-height:1.1;white-space:nowrap}
 .btn-ink{background:var(--ink);color:var(--bg)}
 .btn-ink:hover{background:var(--cyan);color:#fff}
@@ -73,7 +78,7 @@ a{color:inherit}
 .btn-white:hover{background:var(--black);color:#fff}
 .btn-ghost{border-color:currentColor;color:inherit;background:transparent}
 .top .btn{padding:9px 16px;font-size:13px}
-@media (max-width:1080px){.nav{display:none}.lang{margin-left:auto}}
+@media (max-width:1080px){.nav{display:none}.theme{margin-left:auto}}
 @media (max-width:560px){.top .btn{display:none}.brand .logo{height:24px}.opskpi{font-size:17px}}
 
 /* hero */
@@ -395,6 +400,10 @@ footer p{margin:0 0 10px;font-size:13px;color:var(--ink-2);line-height:1.6;max-w
       <a href="#iosa" data-nav>IOSA</a>
       <a href="#partners" data-nav data-i18n="nav5">Partners</a>
     </nav>
+    <div class="theme" role="group" aria-label="Colour theme">
+      <button type="button" id="theme-light" aria-pressed="true" aria-label="Light" title="Light"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg></button>
+      <button type="button" id="theme-dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+    </div>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" id="lang-en" aria-pressed="true">EN</button>
       <button type="button" id="lang-pt" aria-pressed="false">PT</button>
@@ -1177,6 +1186,7 @@ function applyLang(lang){
   $("#mailto").href="mailto:nuno.esculcas@outlook.com?subject="+encodeURIComponent(L==="pt"?"Pedido de apresentação OpsKPI":"OpsKPI briefing request");
   drawProfiles();renderFilters();renderProcs();renderLists();renderCalc();renderEst();renderRace();renderDash();
   try{localStorage.setItem("opskpi-lang",L);}catch(e){}
+  if(typeof THEME!=="undefined")applyTheme(THEME);
 }
 $("#lang-en").addEventListener("click",()=>applyLang("en"));
 $("#lang-pt").addEventListener("click",()=>applyLang("pt"));
@@ -1199,12 +1209,26 @@ $("#fly").addEventListener("click",fly);
 /* ---------- film: shown only when OpsKPI_Film.mp4 sits beside the page ---------- */
 (function(){const v=$("#film-video");if(!v)return;const sec=$("#film");const hide=()=>{sec.hidden=true;};v.addEventListener("error",hide);if(v.error)hide();})();
 
+/* ---------- theme: light by default, dark on request ---------- */
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  $("#theme-light").setAttribute("aria-pressed",t==="light");$("#theme-dark").setAttribute("aria-pressed",t==="dark");
+  const pt=L==="pt";$("#theme-light").setAttribute("aria-label",pt?"Claro":"Light");$("#theme-light").title=pt?"Claro":"Light";
+  $("#theme-dark").setAttribute("aria-label",pt?"Escuro":"Dark");$("#theme-dark").title=pt?"Escuro":"Dark";
+  try{localStorage.setItem("opskpi-theme",t);}catch(e){}
+}
+let THEME="light";
+try{if(localStorage.getItem("opskpi-theme")==="dark")THEME="dark";}catch(e){}
+$("#theme-light").addEventListener("click",()=>{THEME="light";applyTheme(THEME);});
+$("#theme-dark").addEventListener("click",()=>{THEME="dark";applyTheme(THEME);});
+
 /* ---------- boot ---------- */
 bindCalc();bindTabs();
 let start="en";
 try{const s=localStorage.getItem("opskpi-lang");if(s==="pt"||s==="en")start=s;else if((navigator.language||"").toLowerCase().startsWith("pt"))start="pt";}catch(e){if((navigator.language||"").toLowerCase().startsWith("pt"))start="pt";}
 const h=(location.hash||"").slice(1).toLowerCase();
 if(h==="pt"||h==="en") start=h;
+applyTheme(THEME);
 applyLang(start);
 window.addEventListener("hashchange",()=>{const k=(location.hash||"").slice(1).toLowerCase();if(k==="pt"||k==="en")applyLang(k);});
 })();
